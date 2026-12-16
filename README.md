@@ -25,29 +25,35 @@
 - 课程定位与目标
 - 教学特色与考核方式
 
-### 3. 课程内容（Course Content）
+### 3. 为什么要学习 AI 海洋学（WhyAiOcean）
+- 依托「AI 斩杀线理论」的六步动态演示模块，位于课程介绍与课程内容之间
+- 步骤：序幕 Vibe Coding → Logistic 学习曲线 → 斩杀判定 → 三种 AI 能力线 → 三类生存者 → 蒙特卡洛实验
+- 支持逐步切换、自动演示与进度导航；学习曲线与蒙特卡洛斩杀率曲线均由 SVG 实时绘制
+- 模型数据来源：`src/data/cullingCurve.ts`（与 `AI-Killing/AIculting.py` 的 N=500、seed=42、T=80 口径一致）
+
+### 4. 课程内容（Course Content）
 - **11 章理论课程**（Ch1–Ch11），以 Tab 方式切换浏览，全部章节内容均展开可读
 - 涵盖：人工智能概述、海洋大数据、神经网络基础、PyTorch 基础、深度学习、海洋回归/时序/预测/识别、智能天气预报、物理约束神经网络
 - 第 4–11 章配有 **42 幅未来感 SVG 示意图**（位于 `public/images/2026/`），关键页面提炼为图示 + 要点文字
 
-### 4. 编程实践（Labs）
+### 5. 编程实践（Labs）
 - **10 章实验课程**（Coding1–Coding10），对应从基础、数据下载分析、线性模型、手搓 NN、PyTorch、CNN 到重建、时间序列、时空序列、PINN 的完整实践链
 - 提供 `.py` 源码、`.ipynb` 笔记本与轻量数据/模型文件下载
 - 部分实验内嵌 **JupyterLite** 在线环境，可直接在浏览器中运行 Python 代码
 - 需要超大数据集（>1GB，如全球风浪月平均 NetCDF、Argo 数据）的练习不在仓库同步，页面中附有本地运行说明
 
-### 5. 对外教学（External Teaching）
+### 6. 对外教学（External Teaching）
 - AIO5 论坛、MARINE Summer School 等活动资料与照片
 
-### 6. 授课教师（Instructor）
+### 7. 授课教师（Instructor）
 - 教师名片、研究方向与联系方式
 
-### 7. 课程反馈（Feedback）
+### 8. 课程反馈（Feedback）
 - 匿名课程反馈入口，素材来自第一章课件（反馈二维码纸条 + 马里奥问号砖块）
 - 点击问号砖块或二维码可放大弹出反馈二维码，附「必须包含负面评价或建议！」提示与抽奖说明
 - 资源位于 `public/images/feedback/`（`feedback-qr.png`、`mario-question-block.png`）
 
-### 8. 页脚（Footer）
+### 9. 页脚（Footer）
 - 快速导航链接
 - 外部资源链接
 - 点赞数展示
@@ -85,6 +91,7 @@ AI-Oceanography-Course/
 │   ├── sections/                  # 页面区块组件
 │   │   ├── Hero.tsx
 │   │   ├── About.tsx
+│   │   ├── WhyAiOcean.tsx         # AI 斩杀线理论六步动态演示模块
 │   │   ├── CourseContent.tsx
 │   │   ├── Labs.tsx
 │   │   ├── ExternalTeaching.tsx
@@ -93,7 +100,8 @@ AI-Oceanography-Course/
 │   │   ├── Syllabus.tsx           # （已开发，暂未引用）
 │   │   └── Resources.tsx          # （已开发，暂未引用）
 │   ├── data/
-│   │   └── courseContent.ts       # 课程核心数据：11 章理论内容 + 未来感图示映射
+│   │   ├── courseContent.ts       # 课程核心数据：11 章理论内容 + 未来感图示映射
+│   │   └── cullingCurve.ts        # AI 斩杀线蒙特卡洛模拟数据（S_AI = 0..110）
 │   ├── hooks/
 │   │   └── use-mobile.ts          # 移动端检测 Hook
 │   └── lib/

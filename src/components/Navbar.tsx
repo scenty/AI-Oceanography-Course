@@ -6,6 +6,7 @@ import { Button } from '@/components/ui/button';
 const navItems = [
   { label: '课程首页', href: '#hero' },
   { label: '课程介绍', href: '#about' },
+  { label: '为什么学AI', href: '#why-aio' },
   { label: '课程内容', href: '#course-content' },
   { label: '编程练习', href: '#labs' },
   { label: '外部授课', href: '#external-teaching' },
@@ -71,7 +72,7 @@ export function Navbar() {
                   e.preventDefault();
                   scrollToSection(item.href);
                 }}
-                className="px-4 py-2 text-sm text-slate-300 hover:text-blue-400 transition-colors rounded-lg hover:bg-white/5"
+                className="px-3 lg:px-4 py-2 text-sm text-slate-300 hover:text-blue-400 transition-colors rounded-lg hover:bg-white/5"
               >
                 {item.label}
               </a>

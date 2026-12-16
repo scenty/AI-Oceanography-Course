@@ -79,3 +79,15 @@
 - 修复首页「查看课程大纲」下载 404：`Hero.tsx` 中原先使用根路径 `/files/...`，在 GitHub Pages 子路径下失效，已改为 `getImagePath('/files/...')`
 - 构建与浏览器验证：`npm run build` 通过，反馈区图片与弹窗正常，课程大纲链接返回 200
 - 更新 `README.md` 网站内容与目录说明
+
+---
+
+## 2026-12-17：新增「为什么要学习 AI 海洋学」AI 斩杀线理论动态模块
+
+- 来源：`C:\Users\scent\工作Sync\Meeting\20261202-厦大AIO教学研讨\卢文芳AIO教学分享-AI-killing.pptx`（6 页）
+- 新增 `src/sections/WhyAiOcean.tsx` 与 `src/data/cullingCurve.ts`，插入在 `About` 与 `CourseContent` 之间，并在 `Navbar` 加入「为什么学AI」锚点
+- 六步逐步演示：Vibe Coding 序幕 → Logistic 学习曲线 S(t) → 斩杀判定（L ≤ S_AI 或 t_cross > 80）→ 三种 AI 能力线（34/58/95 与 5.4%/46.6%/99.2%）→ 三类生存者 → 蒙特卡洛实验（60/78/105 阈值）
+- 支持上一步/下一步、步骤条直达、自动演示（6.5s/步）与重新播放；含 SVG 曲线动画、路径绘制、发光/脉冲标记与步骤切换过渡
+- 蒙特卡洛数据由 Python 按 AIculting.py 口径复算（N=500、seed=42、T=80），与 PPT 数值完全一致
+- 响应式处理：移动端图表支持横向滑动并附带提示；字体与图表标签做了碰撞检查，构建与浏览器验证通过
+- 更新 `README.md` 网站内容与目录结构说明

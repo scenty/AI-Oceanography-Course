@@ -1,6 +1,7 @@
 import { Navbar } from '@/components/Navbar';
 import { Hero } from '@/sections/Hero';
 import { About } from '@/sections/About';
+import { WhyAiOcean } from '@/sections/WhyAiOcean';
 import { CourseContent } from '@/sections/CourseContent';
 import { Labs } from '@/sections/Labs';
 import { ExternalTeaching } from '@/sections/ExternalTeaching';
@@ -55,6 +56,7 @@ function App() {
       <main className="relative z-10">
         <Hero onLike={addLike} likes={likes} hasLiked={hasLiked} />
         <About />
+        <WhyAiOcean />
         <CourseContent />
         <Labs />
         <ExternalTeaching />
