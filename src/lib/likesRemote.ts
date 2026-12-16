@@ -1,21 +1,33 @@
 /**
- * 点赞持久化到 GitHub 仓库中的 public/likes.json：
- * - 读取：优先走 Cloudflare Worker GET（VITE_LIKES_API_URL）；否则用公开 raw 地址。
- * - 写入：仅通过 VITE_LIKES_API_URL 指向的 POST（cloudflare/like-worker.js），
- *   PAT 等密钥只存在于 Cloudflare 服务端，不会打进前端包。
- *
- * GitHub Actions 需配置 Secret：VITE_LIKES_API_URL
- * Cloudflare Worker 需配置：LIKES_GITHUB_PAT、LIKES_GH_OWNER、LIKES_GH_REPO
- * （可选：LIKES_GH_BRANCH、LIKES_JSON_PATH）
+ * 点赞计数持久化：
+ * - 主数据源：Abacus 免费计数器（abacus.jasoncameron.dev），国内可直连、支持 CORS。
+ *   命名空间 ai-oceanography-course / key likes，当前值可由 /get 读取、/hit 原子 +1。
+ * - 备源：VITE_LIKES_API_URL 指向的自建接口（EdgeOne / Vercel 等，国内访问不稳定时自动回退）；
+ *   读取还会回退到 jsDelivr / GitHub raw 上的 public/likes.json，最后回退 localStorage。
+ * - 本地 localStorage 仅作缓存与离线兜底。
  */
 
 const LS_KEY = 'aio_likes';
 const LS_LIKED_AT = 'aio_liked_at';
 
-/** POST/GET 的完整 URL，例如 https://aio-likes.yourname.workers.dev */
+const COUNTER_BASE = 'https://abacus.jasoncameron.dev';
+const COUNTER_GET_URL = `${COUNTER_BASE}/get/ai-oceanography-course/likes`;
+const COUNTER_HIT_URL = `${COUNTER_BASE}/hit/ai-oceanography-course/likes`;
+const FETCH_TIMEOUT_MS = 8000;
+
+/** 备用 POST/GET 的完整 URL，例如 https://likes.aioceanography.top/api/like */
 export function getLikesApiUrl(): string | null {
   const u = import.meta.env.VITE_LIKES_API_URL?.trim();
   return u || null;
+}
+
+/** GitHub 仓库中 public/likes.json 的 jsDelivr 加速地址（国内可访问） */
+export function getLikesJsonCdnUrl(): string | null {
+  const owner = import.meta.env.VITE_GH_OWNER?.trim();
+  const repo = import.meta.env.VITE_GH_REPO?.trim();
+  const branch = import.meta.env.VITE_GH_BRANCH?.trim() || 'main';
+  if (!owner || !repo) return null;
+  return `https://cdn.jsdelivr.net/gh/${owner}/${repo}@${branch}/public/likes.json`;
 }
 
 export function getLikesJsonRawUrl(): string | null {
@@ -32,24 +44,45 @@ function parseCount(value: unknown): number | null {
   return Math.max(0, Math.floor(n));
 }
 
+function fetchWithTimeout(url: string, init?: RequestInit): Promise<Response> {
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), FETCH_TIMEOUT_MS);
+  return fetch(url, { ...init, signal: controller.signal }).finally(() => clearTimeout(timer));
+}
+
 async function fetchCountFromUrl(url: string, init?: RequestInit): Promise<number | null> {
-  return fetch(url, init)
+  return fetchWithTimeout(url, init)
     .then(async (res) => {
       if (!res.ok) return null;
-      const data = (await res.json()) as { count?: unknown };
-      return parseCount(data.count);
+      const data = (await res.json()) as { count?: unknown; value?: unknown };
+      return parseCount(data.count ?? data.value);
     })
     .catch(() => null);
 }
 
-/** 读取远程点赞总数；失败时回退到 localStorage */
+/** 读取远程点赞总数：Abacus → 自建 API → jsDelivr → GitHub raw → localStorage */
 export async function fetchRemoteLikes(): Promise<number> {
+  const fromCounter = await fetchCountFromUrl(`${COUNTER_GET_URL}?t=${Date.now()}`);
+  if (fromCounter !== null) {
+    writeLikesLocalStorage(fromCounter);
+    return fromCounter;
+  }
+
   const apiUrl = getLikesApiUrl();
   if (apiUrl) {
     const fromApi = await fetchCountFromUrl(apiUrl, { method: 'GET' });
     if (fromApi !== null) {
       writeLikesLocalStorage(fromApi);
       return fromApi;
+    }
+  }
+
+  const cdnUrl = getLikesJsonCdnUrl();
+  if (cdnUrl) {
+    const fromCdn = await fetchCountFromUrl(`${cdnUrl}?t=${Date.now()}`);
+    if (fromCdn !== null) {
+      writeLikesLocalStorage(fromCdn);
+      return fromCdn;
     }
   }
 
@@ -67,22 +100,25 @@ export async function fetchRemoteLikes(): Promise<number> {
 
 /**
  * 远程点赞 +1。
- * - 已配置 API：POST 成功返回服务端总数，失败返回 null
- * - 未配置 API：仅更新 localStorage 并返回本地值（无法跨设备）
+ * - 优先 Abacus /hit 原子自增并返回最新总数
+ * - 失败时尝试自建 API 的 POST
+ * - 全部失败返回 null（调用方回滚乐观更新并允许重试）
  */
 export async function incrementRemoteLikes(): Promise<number | null> {
-  const apiUrl = getLikesApiUrl();
-  if (!apiUrl) {
-    const next = readLikesLocalStorage() + 1;
-    writeLikesLocalStorage(next);
-    return next;
+  const fromCounter = await fetchCountFromUrl(`${COUNTER_HIT_URL}?t=${Date.now()}`);
+  if (fromCounter !== null) {
+    writeLikesLocalStorage(fromCounter);
+    return fromCounter;
   }
 
-  return fetch(apiUrl, { method: 'POST' })
+  const apiUrl = getLikesApiUrl();
+  if (!apiUrl) return null;
+
+  return fetchWithTimeout(apiUrl, { method: 'POST' })
     .then(async (res) => {
       if (!res.ok) return null;
-      const data = (await res.json()) as { count?: unknown };
-      const count = parseCount(data.count);
+      const data = (await res.json()) as { count?: unknown; value?: unknown };
+      const count = parseCount(data.count ?? data.value);
       if (count === null) return null;
       writeLikesLocalStorage(count);
       return count;

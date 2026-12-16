@@ -165,11 +165,20 @@ npm run lint
 
 ## 点赞计数器说明
 
-前端只调用自有的 **腾讯 EdgeOne Pages Edge Function** 接口（`edge-functions/api/like.js`），GitHub PAT 等密钥留在服务端，不会打进前端包。
+前端主数据源为 **Abacus 免费计数器**（`https://abacus.jasoncameron.dev`，国内可直连、支持 CORS，无需密钥）：
+- 读取：`GET /get/ai-oceanography-course/likes`
+- 点赞：`GET /hit/ai-oceanography-course/likes`（原子 +1，返回最新总数）
+- 命名空间 `ai-oceanography-course` / key `likes`，2026-12-17 已将既有 52 赞 +100 初始化为 **152**
 
+前端读取/写入均带多级回退：Abacus → 自建 EdgeOne 接口（`VITE_LIKES_API_URL`）→ jsDelivr 上的 `public/likes.json` → GitHub raw → localStorage。
+其中自建的 **腾讯 EdgeOne Pages Edge Function** 接口（`edge-functions/api/like.js`）因 `likes.aioceanography.top` 当前在国内网络被重置，仅作为备用路径保留；GitHub PAT 等密钥仍只留在服务端，不会打进前端包。
+
+```text
 │   └── like-worker.js             # ⚠️ 旧 Cloudflare Worker（已停用，保留作参考）
-> 前两者因国内网络无法稳定访问 `*.vercel.app` / `*.workers.dev`（DNS 污染）而弃用，代码保留作参考。
-> 现网接口：`https://likes.aioceanography.top/api/like`
+```
+
+> Vercel / Cloudflare Workers 因国内网络无法稳定访问 `*.vercel.app` / `*.workers.dev`（DNS 污染）而弃用，代码保留作参考。
+> 原现网接口 `https://likes.aioceanography.top/api/like` 目前不可达，已降级为备用。
 
 ### 1. 创建 GitHub PAT（如已有可跳过）
 

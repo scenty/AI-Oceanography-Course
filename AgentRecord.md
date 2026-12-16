@@ -91,3 +91,14 @@
 - 蒙特卡洛数据由 Python 按 AIculting.py 口径复算（N=500、seed=42、T=80），与 PPT 数值完全一致
 - 响应式处理：移动端图表支持横向滑动并附带提示；字体与图表标签做了碰撞检查，构建与浏览器验证通过
 - 更新 `README.md` 网站内容与目录结构说明
+
+---
+
+## 2026-12-17：修复点赞功能并把现有值加 100（52 → 152）
+
+- 排查：`public/likes.json` 为 52，但 `https://likes.aioceanography.top/api/like` 与 `raw.githubusercontent.com` 在当前网络下连接被重置/超时，导致前端读不到远程数、写入失败后回滚，页面停留在 localStorage 的旧值
+- 改用国内可直连且支持 CORS 的 Abacus 免费计数器：命名空间 `ai-oceanography-course`、key `likes`，通过 `/get` 读取、`/hit` 原子 +1；已把计数初始化为 152（既有 52 + 100）
+- 重写 `src/lib/likesRemote.ts`：多级读取回退（Abacus → 自建 API → jsDelivr `public/likes.json` → GitHub raw → localStorage），写入优先 Abacus `/hit`，失败再回退自建 API POST，全部失败才回滚；请求统一加 8s 超时
+- 同步 `public/likes.json` 为 152；更新 README、`.env.example` 说明
+- 验证：线上/本地读取均显示 152；点击后计数 +1、按钮置灰、localStorage 同步（用 mock 响应验证，避免污染真实计数）；Abacus 真实 GET /hit 接口均验证可用
+- 构建与浏览器验证通过
