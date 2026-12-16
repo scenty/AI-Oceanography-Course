@@ -42,7 +42,12 @@
 ### 6. 授课教师（Instructor）
 - 教师名片、研究方向与联系方式
 
-### 7. 页脚（Footer）
+### 7. 课程反馈（Feedback）
+- 匿名课程反馈入口，素材来自第一章课件（反馈二维码纸条 + 马里奥问号砖块）
+- 点击问号砖块或二维码可放大弹出反馈二维码，附「必须包含负面评价或建议！」提示与抽奖说明
+- 资源位于 `public/images/feedback/`（`feedback-qr.png`、`mario-question-block.png`）
+
+### 8. 页脚（Footer）
 - 快速导航链接
 - 外部资源链接
 - 点赞数展示
@@ -62,7 +67,7 @@ AI-Oceanography-Course/
 │   └── api/
 │       └── like.js                # EdgeOne Pages Edge Function：点赞计数器（当前使用）
 ├── public/                        # 静态资源（构建时复制到 dist）
-│   ├── images/                    # 课程配图（含 2026/ 下 42 幅 Ch4–Ch11 未来感 SVG 图示）
+│   ├── images/                    # 课程配图（含 2026/ 42 幅未来感 SVG 图示、feedback/ 反馈二维码与问号砖块）
 │   ├── files/                     # 教学大纲、PDF 讲义
 │   ├── external-teaching/         # 对外教学活动照片与大纲
 │   ├── coding/                    # 学生编程练习（coding1–coding10，含 .py/.ipynb/轻量数据与模型）

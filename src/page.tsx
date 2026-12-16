@@ -5,6 +5,7 @@ import { CourseContent } from '@/sections/CourseContent';
 import { Labs } from '@/sections/Labs';
 import { ExternalTeaching } from '@/sections/ExternalTeaching';
 import { Instructor } from '@/sections/Instructor';
+import { Feedback } from '@/sections/Feedback';
 import { Footer } from '@/sections/Footer';
 import { useEffect, useState } from 'react';
 import {
@@ -58,6 +59,7 @@ function App() {
         <Labs />
         <ExternalTeaching />
         <Instructor />
+        <Feedback />
       </main>
 
       {/* Footer */}

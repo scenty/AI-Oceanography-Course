@@ -167,7 +167,7 @@ export function Hero({
           >
             <a
               href={encodeURI(
-                "/files/24年课程教学大纲-卢文芳-人工智能海洋学.docx",
+                getImagePath('/files/24年课程教学大纲-卢文芳-人工智能海洋学.docx'),
               )}
               target="_blank"
               rel="noreferrer"

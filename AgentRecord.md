@@ -69,3 +69,13 @@
 - `src/sections/Labs.tsx` 扩展为 10 个 Coding Tab（Coding1–Coding10）；本地代码与轻量数据/模型归档至 `public/coding/codingX/`；按要求跳过 >1GB/大体积数据文件并在卡片中注明
 - 构建验证：`npm run build` 通过；浏览器实测 11 个章节 Tab 与 10 个 Coding Tab 均渲染正常，全部 SVG 与下载链接返回 200
 - 更新 `README.md` 课程内容与目录说明
+
+---
+
+## 2026-12-17：新增匿名课程反馈入口 + 修复首页课程大纲下载
+
+- 从 `Lect.1` PPT 第 8 页提取反馈二维码（125×125，4× 最近邻放大为 `public/images/feedback/feedback-qr.png`）与马里奥问号砖块（`mario-question-block.png`）
+- 新增 `src/sections/Feedback.tsx`：深色赛博风格匿名反馈区，含问号砖块浮动/点击动效、纸条样式二维码卡片、放大二维码弹窗、红字「必须包含负面评价或建议！」与抽奖说明；在 `page.tsx` 注册并加入 `Navbar`「课程反馈」锚点
+- 修复首页「查看课程大纲」下载 404：`Hero.tsx` 中原先使用根路径 `/files/...`，在 GitHub Pages 子路径下失效，已改为 `getImagePath('/files/...')`
+- 构建与浏览器验证：`npm run build` 通过，反馈区图片与弹窗正常，课程大纲链接返回 200
+- 更新 `README.md` 网站内容与目录说明

@@ -9,6 +9,7 @@ const navItems = [
   { label: '课程内容', href: '#course-content' },
   { label: '编程练习', href: '#labs' },
   { label: '外部授课', href: '#external-teaching' },
+  { label: '课程反馈', href: '#feedback' },
 ];
 
 export function Navbar() {
