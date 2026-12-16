@@ -925,8 +925,8 @@ function StepNarrative({ step }: { step: number }) {
           谁会被「斩杀」？
         </h3>
         <p className="mt-4 leading-relaxed text-slate-400">
-          2025 年底，互联网兴起了「斩杀线」理论。一位有经验的程序员用 AI 工具做出了精美的个人网页，
-          却发现自己完全无法理解 AI 写下的代码——在「网页制作」这项技能的学习中，他被斩杀了。
+          2025 年底，互联网兴起了「斩杀线」理论。一位经验丰富的程序员（i.e., 我本人）用 AI 工具做出了精美的个人网页，
+          却发现自己完全无法理解 AI 写下的代码；甚至连最简单的修改文字都难以独立做到——在「网页制作」这项技能的学习中，他被斩杀了。
         </p>
         <div className="mt-5 rounded-xl border border-slate-800 bg-[#0f172a]/70 p-4">
           <div className="text-xs font-medium uppercase tracking-wider text-slate-500">Vibe Coding</div>
