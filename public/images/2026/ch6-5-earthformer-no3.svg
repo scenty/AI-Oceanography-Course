@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 500" width="1200" height="500">
+<defs>
+  <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0" stop-color="#020617"/>
+    <stop offset="0.55" stop-color="#061325"/>
+    <stop offset="1" stop-color="#0a0a23"/>
+  </linearGradient>
+  <linearGradient id="panel" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="rgba(15,23,42,0.88)"/>
+    <stop offset="1" stop-color="rgba(2,6,23,0.72)"/>
+  </linearGradient>
+  <linearGradient id="fadeCyan" x1="0" y1="0" x2="1" y2="0">
+    <stop offset="0" stop-color="#22d3ee" stop-opacity="0"/>
+    <stop offset="0.5" stop-color="#22d3ee" stop-opacity="0.65"/>
+    <stop offset="1" stop-color="#22d3ee" stop-opacity="0"/>
+  </linearGradient>
+  <linearGradient id="barCyan" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#67e8f9"/>
+    <stop offset="1" stop-color="#0891b2"/>
+  </linearGradient>
+  <linearGradient id="barBlue" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#93c5fd"/>
+    <stop offset="1" stop-color="#2563eb"/>
+  </linearGradient>
+  <linearGradient id="barViolet" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#c4b5fd"/>
+    <stop offset="1" stop-color="#7c3aed"/>
+  </linearGradient>
+  <linearGradient id="barAmber" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#fde68a"/>
+    <stop offset="1" stop-color="#d97706"/>
+  </linearGradient>
+  <linearGradient id="barPink" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#fbcfe8"/>
+    <stop offset="1" stop-color="#db2777"/>
+  </linearGradient>
+  <linearGradient id="ocean" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#0e7490" stop-opacity="0.55"/>
+    <stop offset="1" stop-color="#020617" stop-opacity="0.05"/>
+  </linearGradient>
+  <filter id="glow" x="-60%" y="-60%" width="220%" height="220%">
+    <feGaussianBlur stdDeviation="4" result="b"/>
+    <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+  </filter>
+  <filter id="soft" x="-40%" y="-40%" width="180%" height="180%">
+    <feGaussianBlur stdDeviation="8"/>
+  </filter>
+  <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+    <path d="M 40 0 L 0 0 0 40" fill="none" stroke="rgba(56,189,248,0.07)" stroke-width="1"/>
+  </pattern>
+  <pattern id="dots" width="18" height="18" patternUnits="userSpaceOnUse">
+    <circle cx="2" cy="2" r="1" fill="rgba(148,163,184,0.22)"/>
+  </pattern>
+  <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+    <path d="M 0 0 L 10 5 L 0 10 z" fill="#7dd3fc"/>
+  </marker>
+  <marker id="arrPink" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+    <path d="M 0 0 L 10 5 L 0 10 z" fill="#f472b6"/>
+  </marker>
+  <marker id="arrAmber" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+    <path d="M 0 0 L 10 5 L 0 10 z" fill="#fbbf24"/>
+  </marker>
+  <marker id="arrGreen" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+    <path d="M 0 0 L 10 5 L 0 10 z" fill="#34d399"/>
+  </marker>
+</defs>
+
+<rect width="1200" height="500" fill="url(#bg)"/>
+<rect width="1200" height="500" fill="url(#grid)" opacity="0.55"/>
+<circle cx="1030" cy="80" r="220" fill="#22d3ee" opacity="0.06" filter="url(#soft)"/>
+<circle cx="150" cy="440" r="200" fill="#3b82f6" opacity="0.05" filter="url(#soft)"/>
+<line x1="0" y1="0" x2="1200" y2="0" stroke="#22d3ee" stroke-opacity="0.25" stroke-width="2"/>
+<path d="M 48 26 L 48 16 L 140 16" fill="none" stroke="#22d3ee" stroke-width="2" opacity="0.6"/>
+<path d="M 1152 474 L 1152 484 L 1060 484" fill="none" stroke="#22d3ee" stroke-width="2" opacity="0.6"/>
+<rect x="48" y="38" width="98" height="26" rx="13" fill="#22d3ee" fill-opacity="0.14" stroke="#22d3ee" stroke-opacity="0.55"/><text x="97.0" y="56" font-family="'Microsoft YaHei','PingFang SC','Noto Sans SC','Segoe UI',sans-serif" font-size="12" font-weight="700" fill="#22d3ee" text-anchor="middle" >CH6 · 重建</text><text x="48" y="92" font-family="'Microsoft YaHei','PingFang SC','Noto Sans SC','Segoe UI',sans-serif" font-size="24" font-weight="700" fill="#f1f5f9" text-anchor="start" >三维营养盐重建：Earthformer 与可解释性</text><text x="1152" y="58" font-family="'Microsoft YaHei','PingFang SC','Noto Sans SC','Segoe UI',sans-serif" font-size="12" font-weight="600" fill="#7dd3fc" text-anchor="end" letter-spacing="2">NITRATE · EARTHFORMER</text><text x="1152" y="86" font-family="'Microsoft YaHei','PingFang SC','Noto Sans SC','Segoe UI',sans-serif" font-size="10" font-weight="500" fill="#94a3b8" text-anchor="end" letter-spacing="2" opacity="0.65">AI OCEANOGRAPHY · 2026</text><line x1="48" y1="104" x2="1152" y2="104" stroke="#1e293b" stroke-width="1.2" stroke-linecap="round"/><rect x="48" y="102" width="120" height="3" rx="1.5" fill="#22d3ee" opacity="0.75"/><text x="48" y="140" font-family="'Microsoft YaHei','PingFang SC','Noto Sans SC','Segoe UI',sans-serif" font-size="12" font-weight="700" fill="#22d3ee" text-anchor="start" >表层输入特征</text><rect x="48" y="154" width="82" height="28" rx="14.0" fill="#22d3ee" fill-opacity="0.12" stroke="#22d3ee" stroke-opacity="0.5" stroke-width="1"/><text x="89.0" y="172.0" font-family="'Microsoft YaHei','PingFang SC','Noto Sans SC','Segoe UI',sans-serif" font-size="11" font-weight="600" fill="#22d3ee" text-anchor="middle" >SST</text><rect x="140" y="154" width="82" height="28" rx="14.0" fill="#60a5fa" fill-opacity="0.12" stroke="#60a5fa" stroke-opacity="0.5" stroke-width="1"/><text x="181.0" y="172.0" font-family="'Microsoft YaHei','PingFang SC','Noto Sans SC','Segoe UI',sans-serif" font-size="11" font-weight="600" fill="#60a5fa" text-anchor="middle" >UW</text><rect x="232" y="154" width="82" height="28" rx="14.0" fill="#60a5fa" fill-opacity="0.12" stroke="#60a5fa" stroke-opacity="0.5" stroke-width="1"/><text x="273.0" y="172.0" font-family="'Microsoft YaHei','PingFang SC','Noto Sans SC','Segoe UI',sans-serif" font-size="11" font-weight="600" fill="#60a5fa" text-anchor="middle" >VW</text><rect x="324" y="154" width="82" height="28" rx="14.0" fill="#34d399" fill-opacity="0.12" stroke="#34d399" stroke-opacity="0.5" stroke-width="1"/><text x="365.0" y="172.0" font-family="'Microsoft YaHei','PingFang SC','Noto Sans SC','Segoe UI',sans-serif" font-size="11" font-weight="600" fill="#34d399" text-anchor="middle" >CHL</text><rect x="48" y="192" width="82" height="28" rx="14.0" fill="#fbbf24" fill-opacity="0.12" stroke="#fbbf24" stroke-opacity="0.5" stroke-width="1"/><text x="89.0" y="210.0" font-family="'Microsoft YaHei','PingFang SC','Noto Sans SC','Segoe UI',sans-serif" font-size="11" font-weight="600" fill="#fbbf24" text-anchor="middle" >SSR</text><rect x="140" y="192" width="82" height="28" rx="14.0" fill="#a78bfa" fill-opacity="0.12" stroke="#a78bfa" stroke-opacity="0.5" stroke-width="1"/><text x="181.0" y="210.0" font-family="'Microsoft YaHei','PingFang SC','Noto Sans SC','Segoe UI',sans-serif" font-size="11" font-weight="600" fill="#a78bfa" text-anchor="middle" >PR</text><rect x="232" y="192" width="82" height="28" rx="14.0" fill="#f472b6" fill-opacity="0.12" stroke="#f472b6" stroke-opacity="0.5" stroke-width="1"/><text x="273.0" y="210.0" font-family="'Microsoft YaHei','PingFang SC','Noto Sans SC','Segoe UI',sans-serif" font-size="11" font-weight="600" fill="#f472b6" text-anchor="middle" >ETSS</text><rect x="324" y="192" width="82" height="28" rx="14.0" fill="#f472b6" fill-opacity="0.12" stroke="#f472b6" stroke-opacity="0.5" stroke-width="1"/><text x="365.0" y="210.0" font-family="'Microsoft YaHei','PingFang SC','Noto Sans SC','Segoe UI',sans-serif" font-size="11" font-weight="600" fill="#f472b6" text-anchor="middle" >NTSS</text><text x="48" y="250" font-family="'Microsoft YaHei','PingFang SC','Noto Sans SC','Segoe UI',sans-serif" font-size="11" font-weight="500" fill="#94a3b8" text-anchor="start" >气候态 + 非气候态</text><rect x="430" y="170" width="200" height="90" rx="12" fill="url(#panel)" stroke="#a78bfa" stroke-width="1.2" /><rect x="430" y="170" width="4" height="90" rx="2" fill="#a78bfa" opacity="0.85"/><text x="530.0" y="210.0" font-family="'Microsoft YaHei','PingFang SC','Noto Sans SC','Segoe UI',sans-serif" font-size="15" font-weight="600" fill="#f1f5f9" text-anchor="middle" >Earthformer</text><text x="530.0" y="233.0" font-family="'Microsoft YaHei','PingFang SC','Noto Sans SC','Segoe UI',sans-serif" font-size="10" font-weight="500" fill="#a78bfa" text-anchor="middle" >Encoder-Decoder · Self-Attn</text><path d="M 420 214 L 426 214" fill="none" stroke="#22d3ee" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" /><rect x="660" y="128" width="250" height="210" rx="12" fill="url(#ocean)" stroke="rgba(34,211,238,0.3)" stroke-width="1.2" /><text x="785" y="154" font-family="'Microsoft YaHei','PingFang SC','Noto Sans SC','Segoe UI',sans-serif" font-size="12" font-weight="700" fill="#22d3ee" text-anchor="middle" >印度洋 · 0–680m NO₃</text><path d="M 710 190 C 730 170 800 166 836 184 C 860 200 856 260 820 292 C 786 316 730 304 706 272 C 686 244 688 212 710 190 Z" fill="rgba(56,189,248,0.12)" stroke="rgba(56,189,248,0.18)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" /><path d="M 720 210 C 740 230 750 260 800 286" fill="none" stroke="#fbbf24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="3 4" /><path d="M 738 210 C 756 230 766 260 794 286" fill="none" stroke="#34d399" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="3 4" /><path d="M 756 210 C 772 230 782 260 788 286" fill="none" stroke="#22d3ee" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="3 4" /><path d="M 774 210 C 788 230 798 260 782 286" fill="none" stroke="#60a5fa" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="3 4" /><path d="M 792 210 C 804 230 814 260 776 286" fill="none" stroke="#a78bfa" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="3 4" /><text x="785" y="326" font-family="'Microsoft YaHei','PingFang SC','Noto Sans SC','Segoe UI',sans-serif" font-size="10" font-weight="500" fill="#94a3b8" text-anchor="middle" >底层 U-Net vs Earthformer</text><rect x="940" y="128" width="212" height="88" rx="12" fill="url(#panel)" stroke="#34d399" stroke-width="1.2" /><rect x="940" y="128" width="4" height="88" rx="2" fill="#34d399" opacity="0.85"/><text x="1046.0" y="167.0" font-family="'Microsoft YaHei','PingFang SC','Noto Sans SC','Segoe UI',sans-serif" font-size="14" font-weight="600" fill="#f1f5f9" text-anchor="middle" >相对误差 ~16%</text><text x="1046.0" y="190.0" font-family="'Microsoft YaHei','PingFang SC','Noto Sans SC','Segoe UI',sans-serif" font-size="10" font-weight="500" fill="#34d399" text-anchor="middle" >特定条件优于生态模型</text><rect x="940" y="230" width="212" height="108" rx="12" fill="url(#panel)" stroke="#fbbf24" stroke-width="1.2" /><rect x="940" y="230" width="4" height="108" rx="2" fill="#fbbf24" opacity="0.85"/><text x="1046.0" y="279.0" font-family="'Microsoft YaHei','PingFang SC','Noto Sans SC','Segoe UI',sans-serif" font-size="13" font-weight="600" fill="#f1f5f9" text-anchor="middle" >Integrated Gradients</text><text x="1046.0" y="302.0" font-family="'Microsoft YaHei','PingFang SC','Noto Sans SC','Segoe UI',sans-serif" font-size="10" font-weight="500" fill="#fbbf24" text-anchor="middle" >可解释性：源区→目标区贡献</text><rect x="48" y="362" width="1104" height="86" rx="12" fill="url(#panel)" stroke="rgba(56,189,248,0.35)" stroke-width="1.2" /><text x="70" y="390" font-family="'Microsoft YaHei','PingFang SC','Noto Sans SC','Segoe UI',sans-serif" font-size="12" font-weight="700" fill="#fbbf24" text-anchor="start" >关键发现</text><text x="70" y="414" font-family="'Microsoft YaHei','PingFang SC','Noto Sans SC','Segoe UI',sans-serif" font-size="11" font-weight="500" fill="#94a3b8" text-anchor="start" >· 拆分气候态 / 非气候态可显著提升重建精度  · 边缘海受上升流—碳输出控制，海盆中心受物理输运主导</text><text x="70" y="436" font-family="'Microsoft YaHei','PingFang SC','Noto Sans SC','Segoe UI',sans-serif" font-size="11" font-weight="500" fill="#94a3b8" text-anchor="start" >· Earthformer Case 2 较好刻画 Java Sea 上升流与离岸输运  · 风场与降水是最重要的表层驱动因子</text></svg>

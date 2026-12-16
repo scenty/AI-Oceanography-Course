@@ -13,7 +13,12 @@ import {
   Cpu,
   Play,
   Download,
-  ExternalLink
+  ExternalLink,
+  ScanSearch,
+  Layers,
+  Activity,
+  Orbit,
+  Sparkles
 } from 'lucide-react';
 
 const difficultyLabels = {
@@ -82,6 +87,7 @@ const chapters: Chapter[] = [
         notebook: 'Student_Notebook.ipynb',
         materials: [
           { label: '练习代码（.py）', href: '/coding/coding1/Code1.0 - 基本操作.py', kind: 'py' },
+          { label: '合并脚本（Code1.py）', href: '/coding/coding1/Code1.py', kind: 'py' },
           { label: '练习 Notebook（.ipynb）', href: '/notebook/Student_Notebook.ipynb', kind: 'ipynb' },
         ],
         note: '在线运行：部署站点可直接打开预置 Notebook；本地开发环境可能需要手动打开/上传。',
@@ -89,20 +95,24 @@ const chapters: Chapter[] = [
       {
         id: 'Code1.1',
         title: 'NumPy 基础练习（Q）',
-        description: '数组创建/索引/切片/广播等基础练习（素材待同步）。',
+        description: '数组创建、索引、切片、统计与广播等 NumPy 基础练习，附参考答案。',
         difficulty: 'beginner',
-        topics: ['NumPy', '索引切片', '广播'],
-        materials: [],
-        note: '该文件当前未成功同步到仓库（SynologyDrive 占位符/网络导致读取失败）。',
+        topics: ['NumPy', '索引切片', '统计', '广播'],
+        materials: [
+          { label: '练习代码（Q）.py', href: '/coding/coding1/Code1.1 - numpy基础练习 - Q.py', kind: 'py' },
+          { label: '参考答案.py', href: '/coding/coding1/Code1.1 - numpy基础练习.py', kind: 'py' },
+        ],
       },
       {
         id: 'Code1.2',
         title: 'NumPy 进阶练习（Q）',
-        description: '更高阶的 NumPy 操作与向量化练习（素材待同步）。',
+        description: '向量化、数组翻转、差分与随机数组操作等进阶练习，附参考答案。',
         difficulty: 'intermediate',
-        topics: ['NumPy', '向量化', '性能'],
-        materials: [],
-        note: '该文件当前未成功同步到仓库（SynologyDrive 占位符/网络导致读取失败）。',
+        topics: ['NumPy', '向量化', '差分', '性能'],
+        materials: [
+          { label: '练习代码（Q）.py', href: '/coding/coding1/Code1.2 - numpy进阶练习 - Q.py', kind: 'py' },
+          { label: '参考答案.py', href: '/coding/coding1/Code1.2 - numpy进阶练习.py', kind: 'py' },
+        ],
       },
     ],
   },
@@ -129,6 +139,7 @@ const chapters: Chapter[] = [
         difficulty: 'intermediate',
         topics: ['cdsapi', '数据下载', 'ERA5'],
         materials: [{ label: '脚本（.py）', href: '/coding/coding2/get_data.py', kind: 'py' }],
+        note: '本地 ERA5 月平均数据体积较大（Global_wind_monthly.nc 约 3.7GB、Global_wave_monthly.nc 约 787MB），未随站点同步；请按脚本自行下载或从课程共享盘获取。',
       },
     ],
   },
@@ -160,6 +171,7 @@ const chapters: Chapter[] = [
         notebook: 'L3_1_LinearModel.ipynb',
         materials: [
           { label: '练习代码（.py）', href: '/coding/coding3/Code3.1 - 线性模型及其优化 - Q2 - GradientDescent.py', kind: 'py' },
+          { label: '参考完成版.py', href: '/coding/coding3/Code3.1 - 线性模型及其优化 - 完成版.py', kind: 'py' },
           { label: '练习 Notebook（.ipynb）', href: '/notebook/L3_1_LinearModel.ipynb', kind: 'ipynb' },
         ],
       },
@@ -180,6 +192,7 @@ const chapters: Chapter[] = [
         notebook: 'L4_1_ManualNN.ipynb',
         materials: [
           { label: '练习代码（.py）', href: '/coding/coding4/Code4.1 - 手搓NN模型及其优化 - Q.py', kind: 'py' },
+          { label: '参考答案.py', href: '/coding/coding4/Code4.1 - 手搓NN模型及其优化.py', kind: 'py' },
           { label: '练习 Notebook（.ipynb）', href: '/notebook/L4_1_ManualNN.ipynb', kind: 'ipynb' },
         ],
       },
@@ -192,6 +205,8 @@ const chapters: Chapter[] = [
         notebook: 'L4_2_VectorizedNN.ipynb',
         materials: [
           { label: '练习 Notebook（.ipynb）', href: '/notebook/L4_2_VectorizedNN.ipynb', kind: 'ipynb' },
+          { label: '向量化参考代码.py', href: '/coding/coding4/Code4.1 - 手搓NN模型及其优化 - 矢量化.py', kind: 'py' },
+          { label: '扩展版本（10 隐藏层）.py', href: '/coding/coding4/Code4.1 - 手搓NN模型及其优化 - 10.py', kind: 'py' },
         ],
       },
     ],
@@ -229,7 +244,8 @@ const chapters: Chapter[] = [
         difficulty: 'intermediate',
         topics: ['nn.Module', '优化器', '训练循环'],
         materials: [
-          { label: '练习代码（.py）', href: '/coding/coding5/Code5.3 - 手搓NN模型及其优化 - PyTorch版.py', kind: 'py' },
+          { label: 'PyTorch 版（.py）', href: '/coding/coding5/Code5.3 - 手搓NN模型及其优化 - PyTorch版.py', kind: 'py' },
+          { label: 'PyTorch 版 - 3 个输入（.py）', href: '/coding/coding5/Code5.3 - 手搓NN模型及其优化 - PyTorch版 - 3个输入.py', kind: 'py' },
         ],
       },
       {
@@ -244,7 +260,161 @@ const chapters: Chapter[] = [
       },
     ],
   },
+  {
+    id: 'Coding6',
+    title: 'Coding6 - CNN',
+    icon: ScanSearch,
+    summary: '卷积神经网络实战：LeNet 手写数字识别与卷积核差分算子验证',
+    items: [
+      {
+        id: 'Code6.1-Q',
+        title: 'LeNet 手写数字识别（Q）',
+        description: '补全 LeNet 网络结构，在 MNIST 上完成训练、测试与精度评估。',
+        difficulty: 'intermediate',
+        topics: ['CNN', 'LeNet', 'MNIST', 'PyTorch'],
+        materials: [
+          { label: '练习代码（Q）.py', href: '/coding/coding6/Code6.1 - LeNet - Q.py', kind: 'py' },
+          { label: '参考完成版.py', href: '/coding/coding6/Code6.1 - LeNet.py', kind: 'py' },
+        ],
+        note: 'MNIST 数据由 torchvision 首次运行时自动下载，站点未同步 data/MNIST（约 66MB）。',
+      },
+      {
+        id: 'Code6.2-Q',
+        title: 'numpy 地转差分与卷积核验证（Q）',
+        description: '用 numpy 计算地转流差分，并设计卷积核验证一阶/二阶差分的学习效果。',
+        difficulty: 'advanced',
+        topics: ['地转平衡', '差分', '卷积核', 'SSH'],
+        materials: [
+          { label: '练习代码（Q）.py', href: '/coding/coding6/Code6.2  - numpy地转差分 - Q.py', kind: 'py' },
+          { label: '参考完成版.py', href: '/coding/coding6/Code6.2  - numpy地转差分.py', kind: 'py' },
+        ],
+        note: '脚本读取 ../Data/dt_global_allsat_phy_l4_20211209_20220422.nc（约 10MB），可放入本地 Data 目录后运行。',
+      },
+    ],
+  },
+  {
+    id: 'Coding7',
+    title: 'Coding7 - 重建问题',
+    icon: Layers,
+    summary: 'U-Net 深海遥感重建：OHC = U-Net(SST, SSH, land_mask)',
+    items: [
+      {
+        id: 'Code7.1-Q',
+        title: 'DORS U-Net 重建（Q）',
+        description: '补全 U-Net 编码器、解码器与跳跃连接，完成海洋热含量 OHC 三维重建。',
+        difficulty: 'advanced',
+        topics: ['U-Net', 'DORS', 'OHC', '海洋重建'],
+        materials: [
+          { label: '练习代码（Q）.py', href: '/coding/coding7/Code7.1 - DORS - unet - Q.py', kind: 'py' },
+          { label: '参考完成版.py', href: '/coding/coding7/Code7.1 - DORS - unet.py', kind: 'py' },
+          { label: '预测与可视化.py', href: '/coding/coding7/Code7.1 - DORS - unet - predict.py', kind: 'py' },
+          { label: 'U-Net 模型.py', href: '/coding/coding7/unet_model.py', kind: 'py' },
+          { label: 'U-Net 模块.py', href: '/coding/coding7/unet_parts.py', kind: 'py' },
+        ],
+        note: '训练数据 ../Data/Argo_data2005-2018 2000 new.mat（约 184MB）体积较大，未随站点同步；请从课程共享盘获取。',
+      },
+    ],
+  },
+  {
+    id: 'Coding8',
+    title: 'Coding8 - 时间序列问题',
+    icon: Activity,
+    summary: 'LSTM 径流预测：7 天历史 → 7 天未来，含自回归基准与长时序推理',
+    items: [
+      {
+        id: 'Code8',
+        title: 'LSTM 径流预测',
+        description: '构建 LSTM 模型，完成博罗站径流序列的训练、可视化与长时序滚动预测。',
+        difficulty: 'advanced',
+        topics: ['LSTM', '时间序列', '径流预测', 'BPTT'],
+        materials: [
+          { label: '训练代码（.py）', href: '/coding/coding8/Code8 - LSTM.py', kind: 'py' },
+          { label: '预报推理代码.py', href: '/coding/coding8/forecast.py', kind: 'py' },
+          { label: '博罗站数据.xlsx', href: '/coding/coding8/博罗.xlsx', kind: 'other' },
+          { label: '石角站数据.xlsx', href: '/coding/coding8/石角.xlsx', kind: 'other' },
+          { label: '高要站数据.xlsx', href: '/coding/coding8/高要.xlsx', kind: 'other' },
+          { label: '预训练权重.pth', href: '/coding/coding8/0628_7_log_bolo.pth', kind: 'other' },
+        ],
+        note: '站点数据与权重文件均较小（< 1MB），已随练习同步。',
+      },
+    ],
+  },
+  {
+    id: 'Coding9',
+    title: 'Coding9 - 时空序列问题',
+    icon: Orbit,
+    summary: 'ConvLSTM / Transformer / ViT 时空场预测实践：从 DORS OHC 到编码-解码器',
+    items: [
+      {
+        id: 'Code9.1-Q',
+        title: 'DORS ConvLSTM 时空预测（Q）',
+        description: '分析 series_to_superised_out_4d 的序列构造，实现 3 天历史输入并完成 ConvLSTM 训练与预测。',
+        difficulty: 'advanced',
+        topics: ['ConvLSTM', '时空序列', 'DataLoader', 'DORS'],
+        materials: [
+          { label: '练习主程序（Q）.py', href: '/coding/coding9/Lect9.1 - DORS - ConvLSTM.py', kind: 'py' },
+          { label: 'ConvLSTM 基础模块.py', href: '/coding/coding9/convlstm.py', kind: 'py' },
+          { label: 'U-Net 基准.py', href: '/coding/coding9/UNet.py', kind: 'py' },
+          { label: '编码-解码器.py', href: '/coding/coding9/CL/Encode2Decode.py', kind: 'py' },
+          { label: 'ConvLSTM 单元.py', href: '/coding/coding9/CL/convLSTM_cell.py', kind: 'py' },
+          { label: '下采样模块.py', href: '/coding/coding9/CL/DownSampler.py', kind: 'py' },
+          { label: '上采样模块.py', href: '/coding/coding9/CL/UpSampler.py', kind: 'py' },
+          { label: 'ConditionTime.py', href: '/coding/coding9/CL/ConditionTime.py', kind: 'py' },
+          { label: 'TimeDistributed.py', href: '/coding/coding9/CL/TimeDistributed.py', kind: 'py' },
+        ],
+        note: '依赖 ../Data/Argo_data2005-2018 2000 new.mat（约 184MB，未同步）。',
+      },
+      {
+        id: 'Code9.2',
+        title: 'Transformer / ViT / U-Net 模型',
+        description: '对比 Transformer、Vision Transformer 与 U-Net 在海洋重建/预测任务中的实现。',
+        difficulty: 'advanced',
+        topics: ['Transformer', 'ViT', 'U-Net', '注意力'],
+        materials: [
+          { label: 'Transformer.py', href: '/coding/coding9/Transformer.py', kind: 'py' },
+          { label: 'ViT.py', href: '/coding/coding9/ViT.py', kind: 'py' },
+          { label: 'UNet.py', href: '/coding/coding9/UNet.py', kind: 'py' },
+        ],
+      },
+      {
+        id: 'Code9.3',
+        title: 'ConvLSTM 预测与可视化工具',
+        description: '加载训练权重完成预测，并用密度对比图评估重建效果。',
+        difficulty: 'advanced',
+        topics: ['预测', '密度图', '模型权重'],
+        materials: [
+          { label: '预测脚本.py', href: '/coding/coding9/Lect9.1 - DORS - ConvLSTM - predict.py', kind: 'py' },
+          { label: '工具函数.py', href: '/coding/coding9/tools.py', kind: 'py' },
+          { label: '密度图.py', href: '/coding/coding9/density_plot.py', kind: 'py' },
+          { label: 'ConvLSTM 权重（1000）.pth', href: '/coding/coding9/ConvLSTM2_1000.pth', kind: 'other' },
+          { label: 'ConvLSTM 权重（1500）.pth', href: '/coding/coding9/ConvLSTM_1500.pth', kind: 'other' },
+        ],
+      },
+    ],
+  },
+  {
+    id: 'Coding10',
+    title: 'Coding10 - PINN',
+    icon: Sparkles,
+    summary: '物理信息神经网络：一维热传导方程数值解、PINN 损失与参数敏感性',
+    items: [
+      {
+        id: 'Code10.1',
+        title: 'PINN 求解一维热传导方程（Q）',
+        description: '补全 PINN 的物理约束损失，并比较不同采样点、噪声与参数下的表现。',
+        difficulty: 'advanced',
+        topics: ['PINN', '热传导方程', '自动微分', '物理约束'],
+        materials: [
+          { label: '练习代码（Q）.py', href: '/coding/coding10/PINN_1D_PINN-Q.py', kind: 'py' },
+          { label: '参考完成版.py', href: '/coding/coding10/PINN_1D_PINN.py', kind: 'py' },
+          { label: '数值差分参考解.py', href: '/coding/coding10/PINN_1D_numerical.py', kind: 'py' },
+        ],
+        note: '参考解 pde_numerical_solution.npy（约 12MB）未随站点同步，可运行 PINN_1D_numerical.py 重新生成。',
+      },
+    ],
+  },
 ];
+
 
 export function Labs() {
   const [expandedLab, setExpandedLab] = useState<string | null>(null);

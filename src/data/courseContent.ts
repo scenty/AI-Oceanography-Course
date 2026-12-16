@@ -301,117 +301,77 @@ W2 = W2 - alpha * dW2`,
     id: 'ch4',
     title: 'PyTorch基础',
     subtitle: 'PyTorch Basics',
-    description: 'Tensor操作、自动微分、数据加载、模型构建与训练',
+    description: '从张量到自动微分：PyTorch 的核心模块、数据管道与标准训练流程',
     hours: 1,
     type: 'practice',
-    contentHidden: true,
     sections: [
       {
         id: 'ch4-1',
-        title: 'Tensor基础操作',
-        description: 'PyTorch使用Tensor作为基本数据结构，与NumPy高度兼容但支持GPU加速。',
+        title: '为什么是 PyTorch',
+        description: 'PyTorch 是构建深度学习模型的完整框架：与 NumPy 高度一致的 Tensor 接口，同时保留 GPU 加速与自动微分能力。',
         keyPoints: [
-          'Tensor创建：torch.tensor(), torch.zeros(), torch.randn()',
-          'Tensor操作：reshape, transpose, permute',
-          'GPU加速：tensor.to(\'cuda\')',
-          '与NumPy的相互转换'
+          'Eager 动态图：即时执行，直观、便于调试',
+          '自动微分：只需定义 forward，backward 自动求梯度',
+          'Tensor 与 NumPy 类似，但支持 GPU 加速',
+          '模块化生态：torch.nn、torch.optim、torch.utils.data'
         ],
-        codeExample: `import torch
-
-# 创建Tensor
-x = torch.randn(4, 4)
-
-# 基本操作
-x_t = x.t()  # 转置
-x_view = x.view(16)  # 变形
-x_permute = x.permute(1, 0)  # 维度交换
-
-# 统计操作
-mean = torch.mean(x)
-std = torch.std(x)
-
-# GPU加速
-if torch.cuda.is_available():
-    x_gpu = x.cuda()`
+        image: getImagePath('/images/2026/ch4-1-why-pytorch.svg')
       },
       {
         id: 'ch4-2',
-        title: '自动微分 Autograd',
-        description: 'PyTorch的autograd自动计算梯度，是深度学习训练的核心。',
+        title: 'Tensor 基础操作',
+        description: 'Tensor 是 PyTorch 的基本数据结构，可理解为支持 GPU 的 N 维数组；CPU 与 GPU 上的变量需位于同一设备才能运算。',
         keyPoints: [
-          'requires_grad=True 追踪计算',
-          'backward() 自动计算梯度',
-          'grad 属性获取梯度',
-          'no_grad() 禁用梯度计算'
+          '创建：torch.tensor / zeros / randn，支持多种浮点与整型',
+          '操作：切片、view/reshape、transpose/permute、cat 与统计量',
+          '设备：.to(device) 在 CPU 与 GPU 之间迁移',
+          '与 NumPy 数组可相互转换，同时保留自动微分能力'
         ],
         codeExample: `import torch
 
-# 定义需要梯度的张量
-x = torch.tensor([2.0], requires_grad=True)
+x = torch.randn(4, 4)
+x_t = x.t()              # 转置
+x_view = x.view(16)      # 变形
+x_permute = x.permute(1, 0)
 
-# 前向计算
-y = x ** 2 + 3 * x + 1
-
-# 反向传播
-y.backward()
-
-# 获取梯度
-print(x.grad)  # dy/dx = 2x + 3 = 7`
+if torch.cuda.is_available():
+    x_gpu = x.cuda()`,
+        image: getImagePath('/images/2026/ch4-2-tensor-ops.svg')
       },
       {
         id: 'ch4-3',
-        title: 'Dataset与DataLoader',
-        description: 'PyTorch提供灵活的数据加载机制，支持批量训练和数据增强。',
+        title: 'Dataset 与 DataLoader',
+        description: 'DataLoader 把样本组织成可迭代的小批量，支持打乱、并行读取与自动 batching，是连接数据与模型训练的桥梁。',
         keyPoints: [
-          'Dataset类：自定义数据集',
-          'DataLoader：批量加载、打乱、多进程',
-          'TensorDataset：简单数据包装',
-          'batch_size和shuffle参数'
+          'TensorDataset：将输入与标签一一配对',
+          'DataLoader：shuffle、batch_size、多进程预读取',
+          'Batch GD / SGD / Mini-batch GD：梯度估计的三种方式',
+          '常规训练循环：for xb, yb in dataloader'
         ],
-        codeExample: `from torch.utils.data import Dataset, DataLoader, TensorDataset
-
-# 创建数据集
-dataset = TensorDataset(X_train, y_train)
-
-# 创建DataLoader
-dataloader = DataLoader(
-    dataset, 
-    batch_size=32, 
-    shuffle=True
-)
-
-# 迭代训练
-for batch_x, batch_y in dataloader:
-    # 训练代码
-    ...`
+        image: getImagePath('/images/2026/ch4-3-dataloader.svg')
       },
       {
         id: 'ch4-4',
-        title: 'nn.Module构建模型',
-        description: '使用nn.Module定义神经网络，简洁高效。',
+        title: 'nn.Module 与训练循环',
+        description: '继承 nn.Module 并用 __init__ 定义网络层、forward 定义前向传播；PyTorch 自动完成反向传播与参数更新。',
         keyPoints: [
-          '继承nn.Module',
-          '__init__定义网络层',
-          'forward定义前向传播',
-          '自动计算反向传播'
+          '__init__ 定义层，forward 定义前向计算',
+          'Sequential / ModuleList 可灵活组织网络结构',
+          '回归用 MSELoss，分类用 CrossEntropyLoss',
+          '优化器：SGD、Momentum、Adam、RMSProp 等',
+          '权重初始化很重要：一般不用全 0 初始化'
         ],
-        codeExample: `import torch.nn as nn
+        codeExample: `model = Net().to(device)
+criterion = nn.MSELoss()
+optimizer = optim.Adam(model.parameters(), lr=1e-3)
 
-class NeuralNetwork(nn.Module):
-    def __init__(self):
-        super(NeuralNetwork, self).__init__()
-        self.layer1 = nn.Linear(784, 256)
-        self.layer2 = nn.Linear(256, 10)
-        self.relu = nn.ReLU()
-        
-    def forward(self, x):
-        x = self.layer1(x)
-        x = self.relu(x)
-        x = self.layer2(x)
-        return x
-
-# 实例化模型
-model = NeuralNetwork()`
+for xb, yb in loader:
+    optimizer.zero_grad()
+    pred = model(xb)
+    loss = criterion(pred, yb)
+    loss.backward()
+    optimizer.step()`,
+        image: getImagePath('/images/2026/ch4-4-training-loop.svg')
       }
     ]
   },
@@ -419,178 +379,181 @@ model = NeuralNetwork()`
     id: 'ch5',
     title: '深度学习',
     subtitle: 'Deep Learning',
-    description: '卷积神经网络CNN、循环神经网络RNN、注意力机制',
+    description: 'CNN 卷积神经网络、RNN 与 LSTM：层次化特征抽象与序列建模',
     hours: 5,
     type: 'theory',
-    contentHidden: true,
     sections: [
       {
         id: 'ch5-1',
-        title: '卷积神经网络 CNN',
-        description: 'CNN是处理图像数据的核心架构，通过卷积操作提取特征。',
+        title: '为什么需要 CNN',
+        description: '图像维度高且需要平移不变性；CNN 通过局部连接与权重共享，从像素到边缘、形状、对象逐层抽象特征。',
         keyPoints: [
-          '卷积核（Kernel）与滤波器',
-          '共享参数，仅使用局部特征',
-          '平移不变性',
-          '层次特征提取：像素→边缘→形状→对象'
+          '全连接网络参数昂贵：28×28 图像已有 784 维输入',
+          '局部感受野 + 权重共享：大幅减少参数',
+          '平移不变性：目标出现在图像不同位置仍能识别',
+          '层次特征抽象：像素 → 边缘 → 形状 → 对象'
         ],
-        image: getImagePath('/images/cnn-convolution.png')
+        image: getImagePath('/images/2026/ch5-1-why-cnn.svg')
       },
       {
         id: 'ch5-2',
-        title: '卷积操作的本质',
-        description: '卷积操作本质上是对图像进行滤波处理，可以提取边缘、纹理等特征。',
+        title: '卷积操作与数学本质',
+        description: '卷积核在图像上滑动做逐元素相乘再求和；不同的卷积核等价于不同的差分/滤波算子，可提取边缘、梯度与二阶导数。',
         keyPoints: [
-          '卷积核可以实现差分运算',
-          '一阶差分：边缘检测',
-          '二阶差分：Laplacian算子',
-          '海洋图像中的卷积应用'
+          '卷积核（Kernel / Filter）共享参数，仅关注局部特征',
+          '填充 P、步幅 S、膨胀 D：输出 O = (I + 2P − D(K−1))/S + 1',
+          '一阶前差/中心差与二阶中心差都可由卷积核实现',
+          '海洋图像中的卷积本质：对场进行滤波与特征提取'
         ],
-        codeExample: `# 卷积操作示例
-import torch.nn as nn
+        codeExample: `import torch.nn as nn
 
-# 定义卷积层
-conv = nn.Conv2d(
-    in_channels=1,   # 输入通道
-    out_channels=6,  # 输出通道
-    kernel_size=5,   # 卷积核大小
-    padding=2        # 填充
-)
+conv = nn.Conv2d(in_channels=1, out_channels=6,
+                 kernel_size=5, padding=2)
 
-# 边缘检测卷积核
 edge_kernel = torch.tensor([
     [-1, -1, -1],
     [-1,  8, -1],
     [-1, -1, -1]
-], dtype=torch.float32).unsqueeze(0).unsqueeze(0)`
+], dtype=torch.float32).unsqueeze(0).unsqueeze(0)`,
+        image: getImagePath('/images/2026/ch5-2-conv-kernel.svg')
       },
       {
         id: 'ch5-3',
-        title: '池化层与批标准化',
-        description: '池化层压缩信息，批标准化加速训练。',
+        title: '池化、批标准化与正则化',
+        description: '池化压缩空间信息，批标准化稳定每层输入分布，Dropout 抑制过拟合；在海洋回归中需谨慎使用池化以保留多尺度信号。',
         keyPoints: [
-          'Max Pooling：保留最显著特征',
-          'Average Pooling：平滑特征',
-          'Batch Normalization：稳定训练',
-          'Dropout：防止过拟合'
+          'Max Pooling 保留显著特征，Average Pooling 平滑去噪',
+          'Batch Normalization：对每层输出做标准化，稳定训练',
+          'Dropout：随机丢弃神经元，防止过拟合',
+          '分类任务适合池化压缩；回归任务可能抹除多尺度信号'
         ],
-        codeExample: `import torch.nn as nn
-
-# 池化层
-max_pool = nn.MaxPool2d(kernel_size=2, stride=2)
-avg_pool = nn.AvgPool2d(kernel_size=2, stride=2)
-
-# 批标准化
-bn = nn.BatchNorm2d(num_features=64)
-
-# Dropout
-dropout = nn.Dropout(p=0.5)`
+        image: getImagePath('/images/2026/ch5-3-pooling-bn.svg')
       },
       {
         id: 'ch5-4',
         title: 'LeNet-5 手写字体识别',
-        description: 'LeNet是经典的CNN架构，用于MNIST手写字体识别。',
+        description: 'LeNet 是首批成功训练的卷积神经网络之一，由 LeCun 于 1998 年提出，长期用于 ATM 手写数字识别。',
         keyPoints: [
-          'LeCun 1998年提出',
-          '结构：Conv→Pool→Conv→Pool→FC→FC→Output',
-          'ATM机中仍在使用的算法',
-          '深度学习三巨头的贡献'
+          '经典结构：Conv → Pool → Conv → Pool → FC → FC → Output',
+          '局部连接与权重共享显著降低参数量',
+          '在 MNIST 手写数字数据集上完成端到端识别',
+          'LeCun 与 Hinton、Bengio 并称深度学习三巨头'
         ],
-        image: getImagePath('/images/lenet.png')
+        image: getImagePath('/images/2026/ch5-4-lenet.svg')
       },
       {
         id: 'ch5-5',
         title: '循环神经网络 RNN',
-        description: 'RNN处理序列数据，具有"记忆"能力。',
+        description: 'RNN 在时间方向重复同一结构，通过隐藏状态把上一时刻的信息传递到当前时刻，从而具备“记忆”能力。',
         keyPoints: [
-          '处理时间序列数据',
-          '隐含状态传递信息',
-          'Encoder-Decoder结构',
-          '长期依赖问题'
+          '隐藏状态 h_t 同时依赖当前输入与上一时刻状态',
+          '按时间展开后共享同一组权重',
+          'Encoder-Decoder / Seq2Seq：变长输入 → 语义向量 → 变长输出',
+          '长期依赖容易导致梯度消失或梯度爆炸'
         ],
-        image: getImagePath('/images/rnn-structure.png')
+        image: getImagePath('/images/2026/ch5-5-rnn.svg')
       },
       {
         id: 'ch5-6',
-        title: 'LSTM长短期记忆网络',
-        description: 'LSTM通过门控机制解决RNN的长期依赖问题。',
+        title: 'LSTM 长短期记忆网络',
+        description: 'LSTM 通过遗忘门、输入门、输出门与细胞状态控制信息流动，有效缓解 RNN 的长期依赖问题。',
         keyPoints: [
           '遗忘门：丢弃无用信息',
-          '输入门：选择新信息',
-          '输出门：决定输出',
-          '细胞状态：长期记忆'
+          '输入门：写入新的候选信息',
+          '输出门：决定当前隐藏状态输出多少',
+          '细胞状态：贯穿时间的长期记忆通道'
         ],
-        codeExample: `import torch.nn as nn
-
-# LSTM层
-lstm = nn.LSTM(
-    input_size=10,    # 输入特征数
-    hidden_size=64,   # 隐藏层大小
-    num_layers=2,     # LSTM层数
-    batch_first=True  # 批次维度在前
+        codeExample: `lstm = nn.LSTM(
+    input_size=10,
+    hidden_size=64,
+    num_layers=2,
+    batch_first=True
 )
 
-# 前向传播
-output, (hidden, cell) = lstm(input_seq)`
+output, (hidden, cell) = lstm(input_seq)`,
+        image: getImagePath('/images/2026/ch5-6-lstm.svg')
       }
     ]
   },
   {
     id: 'ch6',
     title: '海洋回归问题 - 重建',
-    subtitle: 'Ocean Regression - Reconstruction',
-    description: '深海遥感、U-Net网络、热含量重建、超分辨率重建',
+    subtitle: 'Ocean Regression · Reconstruction',
+    description: '深海遥感、聚类神经网络、U-Net、Earthformer 与超分辨率重建',
     hours: 2,
     type: 'theory',
-    contentHidden: true,
     sections: [
       {
         id: 'ch6-1',
-        title: '深海遥感简介',
-        description: '从表层遥感资料重建海洋内部结构，拓展卫星观测维度。',
+        title: '深海遥感：从表层重建海洋内部',
+        description: '利用卫星可观测的表层遥感资料（SST、SSH、SSS、风场等），重建或反演海洋内部结构，拓展卫星对海的观测维度。',
         keyPoints: [
-          '定义：从表层遥感资料重建海洋内部',
-          '目标：提高时空分辨率和覆盖',
-          '方法：动力诊断 vs 经验性方法',
-          'AI优势：学习表层与内部的映射关系'
+          '定义：从表层遥感资料重建、推算海洋内部结构',
+          '目标：拓展观测维度，提高内部变量时空分辨率与覆盖',
+          '动力诊断方法：QG Omega 方程、位涡可反演性等',
+          '经验 / AI 方法：数据驱动或 AI + 物理约束混合'
         ],
-        image: getImagePath('/images/deep-ocean-remote.png')
+        image: getImagePath('/images/2026/ch6-1-deep-ocean-remote.svg')
       },
       {
         id: 'ch6-2',
-        title: 'U-Net架构',
-        description: 'U-Net是编码器-解码器结构，广泛应用于图像分割和海洋数据重建。',
+        title: '聚类神经网络：次表层温度反演',
+        description: '先用 K-means 将海洋划分为约 40 个热力省，再在每个省分别建立浅层神经网络模型，以海洋先验知识显著提升反演精度。',
         keyPoints: [
-          'Contraction Phase：下采样提取特征',
-          'Expansion Phase：上采样恢复细节',
-          'Skip Connection：保留空间信息',
-          '海洋应用：OHC重建、超分辨率'
+          '输入：气候态 SST、SSH、STA、U/V 风场与风速（12×6 维）',
+          '两步法：聚类缩小样本空间 → 分省建模',
+          '空间内插 R² 从 0.869 提升至 0.90 以上',
+          '聚类数量需要权衡：类少不确定性大，类多样本少'
         ],
-        image: getImagePath('/images/unet-architecture.png')
+        image: getImagePath('/images/2026/ch6-2-cluster-nn.svg')
       },
       {
         id: 'ch6-3',
-        title: '海洋热含量OHC重建',
-        description: '利用神经网络从SST、SSH等表层数据重建海洋热含量。',
+        title: 'OPEN / OPEN-LSTM：海洋热含量重建',
+        description: '海洋吸收超过 90% 的地球系统能量不平衡，OHC 是其最佳表征因子。OPEN 用神经网络、OPEN-LSTM 用 LSTM 从卫星资料重建全球 1°×1° 月平均 OHC。',
         keyPoints: [
-          'OHC是地球系统能量不平衡的最佳表征',
-          'OPEN数据集：1993-2020全球OHC',
-          '聚类神经网络方法',
-          'LSTM时序建模方法'
+          '2005–2018 年 Argo 推算热含量作为训练数据',
+          '三阶段：Training → Hindcast → Projection & Extension',
+          '时空一致、不确定性一致，可外推至 Argo 之前与未来',
+          'OPEN（1993–2020）与 OPEN-LSTM（1993–2022）数据产品'
         ],
-        image: getImagePath('/images/ohc-reconstruction.png')
+        image: getImagePath('/images/2026/ch6-3-open-ohc.svg')
       },
       {
         id: 'ch6-4',
-        title: '超分辨率重建',
-        description: '将低分辨率海洋数据重建为高分辨率数据。',
+        title: 'U-Net：编码器-解码器与跳跃连接',
+        description: 'U-Net 通过收缩路径下采样提取语义、扩张路径上采样恢复细节，并用跳跃连接保留高分辨率空间信息，广泛应用于海洋识别与重建。',
         keyPoints: [
-          '1度→0.25度温度产品',
-          'CNN超分辨率方法',
-          '集成学习方法',
-          'eddy-resolved产品构建'
+          'Contraction Phase：下采样，提升“是什么”的语义',
+          'Expansion Phase：上采样，恢复“在哪里”的空间细节',
+          'Skip Connection：拼接浅层特征图，补回空间信息',
+          '海洋应用：OHC 重建、三维营养盐重建、超分辨率'
         ],
-        image: getImagePath('/images/super-resolution.png')
+        image: getImagePath('/images/2026/ch6-4-unet.svg')
+      },
+      {
+        id: 'ch6-5',
+        title: '三维营养盐重建：Earthformer 与可解释性',
+        description: '以印度洋 0–680m 氮营养盐为目标，利用表层物理与生态特征训练 U-Net 和 Earthformer，并借助 Integrated Gradients 打开黑箱。',
+        keyPoints: [
+          '输入特征：风场、SST、风应力、降水、辐射、叶绿素等',
+          '气候态 + 非气候态拆分可有效提升重建精度',
+          '相对误差约 16%，特定条件下优于生态模型模拟',
+          '风场与降水是最重要的表层驱动因子'
+        ],
+        image: getImagePath('/images/2026/ch6-5-earthformer-no3.svg')
+      },
+      {
+        id: 'ch6-6',
+        title: '超分辨率重建：解析中尺度结构',
+        description: '将低分辨率海洋产品重建为更高分辨率场：从 1° 到 0.25°，再到 1/12°，利用单模型 CNN 或 9 模型集成构建 eddy-resolved 温盐产品。',
+        keyPoints: [
+          '次表层温度：1° → 0.25°（多元线性回归、CNN、集成学习）',
+          '集成 CNN + 再分析资料：eddy-resolved 次表层 T/S',
+          '高分辨率重建目标：1/12° 三维温盐场',
+          '从平滑插值走向解析中尺度涡旋结构'
+        ],
+        image: getImagePath('/images/2026/ch6-6-superres.svg')
       }
     ]
   },
@@ -598,135 +561,153 @@ output, (hidden, cell) = lstm(input_seq)`
     id: 'ch7',
     title: '海洋时序问题',
     subtitle: 'Ocean Time Series',
-    description: '时间序列预测、LSTM应用、ConvLSTM、时空预测',
+    description: '时间序列分解、AR(1) 海洋记忆、RNN/LSTM、ConvLSTM 时空预测',
     hours: 1,
     type: 'theory',
-    contentHidden: true,
     sections: [
       {
         id: 'ch7-1',
-        title: '时间序列基础',
-        description: '时间序列由趋势、季节、循环、不规则波动组成。',
+        title: '时间序列分解与预测方法演进',
+        description: '时间序列通常由长期趋势、季节波动、循环波动与不规则波动组成；预测方法从统计模型逐步演进到深度学习与 Transformer。',
         keyPoints: [
-          '长期趋势（Trend）',
-          '季节波动（Seasonality）',
-          '循环波动（Cyclicity）',
-          '不规则波动（Irregularity）'
+          'Trend（长期趋势）：较长时期内持续变化的方向',
+          'Seasonality（季节波动）：规则周期变动',
+          'Cyclicity（循环波动）与 Irregularity（不规则波动）',
+          '方法演进：ARIMA → Random Forest → LSTM / GRU → Transformer',
+          '海洋热惯性：温度 / 热含量是海洋记忆的主要来源'
         ],
-        image: getImagePath('/images/time-series-components.png')
+        image: getImagePath('/images/2026/ch7-1-timeseries.svg')
       },
       {
         id: 'ch7-2',
-        title: 'AR1模型与海洋记忆',
-        description: '海洋具有长期记忆特性，AR1模型可用于分析。',
+        title: 'AR(1) / NARX 与海洋记忆',
+        description: 'AR(1) 用上一时刻状态解释当前状态，NARX 进一步引入外部输入；相比大气，海洋热力现象具有更长的记忆时间尺度。',
         keyPoints: [
-          'AR1模型：y(t) = α·y(t-1) + ε(t)',
-          '海洋记忆时间尺度 τ = -1/ln(α)',
-          '相比大气，海洋记忆更长',
-          'NARX模型：加入外部输入'
+          'AR(1)：y_t = α·y_{t-1} + ε_t',
+          'NARX：带有历史输入的一阶自回归模型',
+          '记忆时间尺度 τ = −1 / ln(α)',
+          '海洋 α 接近 0.9，自相关衰减慢、记忆更长'
         ],
-        codeExample: `# AR1模型
-import numpy as np
-
-# AR1参数
-alpha = 0.9  # 自相关系数
-
-# 生成AR1序列
-y = np.zeros(1000)
-y[0] = np.random.randn()
-for t in range(1, 1000):
-    y[t] = alpha * y[t-1] + np.random.randn()
-
-# 计算记忆时间尺度
-tau = -1 / np.log(alpha)`
+        image: getImagePath('/images/2026/ch7-2-ar1.svg')
       },
       {
         id: 'ch7-3',
-        title: 'ConvLSTM时空预测',
-        description: 'ConvLSTM结合卷积和LSTM，用于时空序列预测。',
+        title: 'RNN / Seq2Seq 与长期依赖',
+        description: 'RNN 沿时间传递隐藏状态，Seq2Seq 把变长输入编码为语义状态再逐步解码；随着时间跨度增大，梯度消失与爆炸成为主要挑战。',
         keyPoints: [
-          '空间信息：卷积提取',
-          '时间信息：LSTM建模',
-          'Encoder-Forecaster架构',
-          '应用：降水预测、ENSO预报'
+          '时间序列预测可类比为序列到序列翻译问题',
+          'Encoder-Decoder：任意长度输入 → 语义向量 → 任意长度输出',
+          '长期依赖：相隔很远的时间步信息难以保留',
+          '梯度消失 / 爆炸：RNN 中同一权重矩阵反复相乘',
+          '解决方案：梯度裁剪、权重正则化、ReLU、LSTM 门控等'
         ],
-        image: getImagePath('/images/convlstm.png')
+        image: getImagePath('/images/2026/ch7-3-seq2seq.svg')
+      },
+      {
+        id: 'ch7-4',
+        title: 'LSTM 与径流预测实践',
+        description: '以水文站点径流预测为例：输入 7 天历史序列预测未来 7 天流量，与自回归基准对比，并训练长时序传递隐藏状态。',
+        keyPoints: [
+          '数据预处理：log 变换、滑动窗口构造样本',
+          '模型：多输入特征 LSTM，输出可配置预测窗口',
+          '基准：自回归 AR 模型',
+          '训练：BPTT 截断、隐藏状态跨段传递',
+          '实践数据：博罗、石角、高要站点'
+        ],
+        image: getImagePath('/images/2026/ch7-4-lstm-runoff.svg')
+      },
+      {
+        id: 'ch7-5',
+        title: 'ConvLSTM：时空场预测',
+        description: 'ConvLSTM 将卷积的空间提取能力与 LSTM 的时序记忆能力结合，输入一段历史时空场，预测下一时刻或未来序列的二维/三维场。',
+        keyPoints: [
+          '空间：卷积核提取；时间：LSTM 门控记忆',
+          'Encoder-Forecaster 架构：多尺度时空编码与预测',
+          'TimeDistributed 可让不同时间步共享编码/解码器',
+          '典型应用：降水临近预报、ENSO、风暴潮与海温预测',
+          '练习：SST_{t+1} = CL(SST_t…, SSH_t…, mask_t…)'
+        ],
+        image: getImagePath('/images/2026/ch7-5-convlstm.svg')
       }
     ]
   },
   {
     id: 'ch8',
     title: '海洋预测 - 注意力机制',
-    subtitle: 'Ocean Prediction - Attention',
-    description: 'Transformer架构、自注意力机制、时空注意力、波浪预测',
+    subtitle: 'Ocean Prediction · Attention',
+    description: 'Query-Key-Value 注意力、Self-Attention、Transformer、ViT 与海洋预报',
     hours: 1,
     type: 'theory',
-    contentHidden: true,
     sections: [
       {
         id: 'ch8-1',
         title: '注意力机制原理',
-        description: '注意力机制模仿人类观察方式，为重要信息赋予更大权重。',
+        description: '注意力计算输入输出之间的相关性，把更重要的信息赋予更大权重；其本质是模仿人类观察世界时聚焦关键局部的机制。',
         keyPoints: [
-          'Query-Key-Value机制',
-          '计算输入输出相关性',
-          'Softmax归一化权重',
-          '加权聚合Value'
+          'Query 与 Key 计算相似度，经 Softmax 归一化为权重',
+          '用权重对 Value 加权求和得到输出',
+          '解决 Encoder-Decoder 中单个语义向量的压缩瓶颈',
+          '让模型在生成目标序列时动态关注输入相关部分'
         ],
-        image: getImagePath('/images/attention-mechanism.png')
+        image: getImagePath('/images/2026/ch8-1-attention.svg')
       },
       {
         id: 'ch8-2',
-        title: 'Self-Attention自注意力',
-        description: '自注意力计算序列内部元素间的相关性。',
+        title: 'Self-Attention 自注意力',
+        description: '自注意力在同一序列内部计算元素两两相关性，每个位置都能直接感知所有历史位置的信息，并可高度并行计算。',
         keyPoints: [
-          '同一序列的Q、K、V',
-          '捕捉长距离依赖',
-          '并行计算优势',
-          'Transformer的核心'
+          '同一序列线性变换得到 Q、K、V',
+          'Attention(Q,K,V) = softmax(QKᵀ/√d_k)·V',
+          '捕捉长距离依赖，摆脱顺序递归',
+          '适合 GPU 并行训练，是 Transformer 的核心'
         ],
-        codeExample: `# 自注意力示意
-import torch
-import torch.nn as nn
-
-# 输入序列
-x = torch.randn(batch_size, seq_len, d_model)
-
-# Q, K, V投影
-Q = nn.Linear(d_model, d_k)(x)
+        codeExample: `Q = nn.Linear(d_model, d_k)(x)
 K = nn.Linear(d_model, d_k)(x)
 V = nn.Linear(d_model, d_v)(x)
 
-# 计算注意力分数
-scores = Q @ K.transpose(-2, -1) / sqrt(d_k)
+scores = Q @ K.transpose(-2, -1) / math.sqrt(d_k)
 attn_weights = torch.softmax(scores, dim=-1)
-
-# 加权输出
-output = attn_weights @ V`
+output = attn_weights @ V`,
+        image: getImagePath('/images/2026/ch8-2-self-attention.svg')
       },
       {
         id: 'ch8-3',
-        title: 'Transformer架构',
-        description: '"Attention is All You Need"，Transformer彻底改变了NLP和时序预测。',
+        title: 'Transformer 架构',
+        description: '《Attention is All You Need》提出 Transformer，用自注意力与位置编码彻底取代循环结构，成为 NLP、时序与视觉的统一基础架构。',
         keyPoints: [
-          'Multi-Head Attention',
-          'Position Encoding',
-          'Feed-Forward Networks',
-          'Layer Normalization'
+          'Multi-Head Attention：多组注意力头并行捕捉不同关系',
+          'Position Encoding：为无序的注意力注入顺序信息',
+          'Feed-Forward Network 与 Add & LayerNorm',
+          '过去是 Encoder-Decoder + Attention，Transformer 是 Attention only',
+          'GPT 等大语言模型中的 T 即 Transformer'
         ],
-        image: getImagePath('/images/transformer.png')
+        image: getImagePath('/images/2026/ch8-3-transformer.svg')
       },
       {
         id: 'ch8-4',
-        title: 'Vision Transformer (ViT)',
-        description: '将Transformer应用于图像问题，在海洋预测中展现强大能力。',
+        title: 'ViT 与 Earthformer：海洋场预测',
+        description: 'Vision Transformer 将图像分块后映射为 token 序列；Earthformer 结合自注意力与 Cuboid 分解，用于海洋时空场预测与 OHC 重建。',
         keyPoints: [
-          '图像分块（Patch）',
-          '线性嵌入',
-          '位置编码',
-          '海洋波浪预测应用'
+          '图像分块（Patch）→ 线性嵌入 → 位置编码 → Transformer',
+          '回归 token 替代分类 token，输出连续场（OHC）',
+          'Earthformer：Encoder-Decoder + Self-Attention + Cuboid 分解',
+          '波浪预测两类输入：历史波浪 + 未来风场 / 仅风场序列',
+          'ViT 用于 OHC 重建，目标超过 U-Net 精度'
         ],
-        image: getImagePath('/images/vit.png')
+        image: getImagePath('/images/2026/ch8-4-vit-earthformer.svg')
+      },
+      {
+        id: 'ch8-5',
+        title: '通道注意力与时空注意力',
+        description: 'SENet 学习通道重要性，CBAM 结合通道与空间注意力；在海洋问题中，时空差异响应往往比单纯通道注意力更有价值。',
+        keyPoints: [
+          'SENet：Squeeze-and-Excitation 重标定每个通道',
+          'CBAM：Channel Attention + Spatial Attention',
+          '海洋场景关注：不同时空位置对强迫的差异响应',
+          'land mask 也可以理解为一种形式的 attention',
+          '风暴潮、波浪等问题中时空注意力比通道注意力更有价值'
+        ],
+        image: getImagePath('/images/2026/ch8-5-channel-spatial.svg')
       }
     ]
   },
@@ -734,147 +715,246 @@ output = attn_weights @ V`
     id: 'ch9',
     title: '海洋识别问题',
     subtitle: 'Ocean Recognition',
-    description: '目标检测、语义分割、涡旋识别、R-CNN与YOLO',
+    description: '目标检测、R-CNN/Faster R-CNN/Mask R-CNN、SSD/YOLO 与中尺度涡识别',
     hours: 1,
     type: 'theory',
-    contentHidden: true,
     sections: [
       {
         id: 'ch9-1',
-        title: '目标检测基础',
-        description: '目标检测识别图像中的特定物体并确定位置。',
+        title: '从分类到分割：海洋视觉任务谱系',
+        description: '识别任务从图像分类、目标检测逐步走向语义分割与实例分割；在海洋中对应拍岸浪监测、中尺度涡旋识别等应用。',
         keyPoints: [
-          '边界框（Bounding Box）',
-          '锚框（Anchor Box）',
-          '交并比（IoU）',
-          '非极大值抑制（NMS）'
+          '图像分类：只判断类别，不提供位置',
+          '目标检测：识别物体并确定边界框与类别',
+          '语义分割：对每个像素分类，不区分同类实例',
+          '实例分割：区分不同实例并给出像素级掩膜',
+          '挑战：尺度变化、遮挡重叠、复杂背景、实时性'
         ],
-        image: getImagePath('/images/object-detection.png')
+        image: getImagePath('/images/2026/ch9-1-recognition-spectrum.svg')
       },
       {
         id: 'ch9-2',
-        title: 'R-CNN系列',
-        description: 'R-CNN及其改进版本是经典的目标检测方法。',
+        title: '边界框、锚框与 IoU',
+        description: '目标检测用 4 个数字描述边界框，以锚框作为候选区域，并通过交并比 IoU 衡量预测框与真实框的相似程度。',
         keyPoints: [
-          'R-CNN：选择性搜索+CNN',
-          'Fast R-CNN：RoI池化',
-          'Faster R-CNN：RPN网络',
-          'Mask R-CNN：实例分割'
+          '边界框表示：[x_min, y_min, x_max, y_max] 或 [x, y, w, h]',
+          '锚框：每个特征图网格点预设 k 个不同尺度与长宽比的候选框',
+          'IoU = |A∩B| / |A∪B|：0 表示不重叠，1 表示完全重合',
+          'IoU 高 → 正样本；IoU 低 → 背景；模型学习偏移量'
         ],
-        image: getImagePath('/images/rcnn.png')
+        image: getImagePath('/images/2026/ch9-2-anchor-iou.svg')
       },
       {
         id: 'ch9-3',
-        title: 'YOLO与SSD',
-        description: '单阶段检测器，速度快，适合实时应用。',
+        title: '非极大值抑制 NMS',
+        description: '同一目标会产生大量重叠候选框，NMS 按得分排序并抑制与高分框重叠过大的预测，输出最终检测结果。',
         keyPoints: [
-          'YOLO：You Only Look Once',
-          'SSD：Single Shot MultiBox Detector',
-          '多尺度特征检测',
-          '海洋应用场景'
+          '按置信度从高到低排序候选框',
+          '保留最高分框，删除与它 IoU 超过阈值的框',
+          '重复直到所有框被保留或删除',
+          '输出格式：[x_min, y_min, x_max, y_max, 类别, 置信度]',
+          'IoU 阈值通常取 0.5 左右'
         ],
-        image: getImagePath('/images/yolo.png')
+        image: getImagePath('/images/2026/ch9-3-nms.svg')
       },
       {
         id: 'ch9-4',
-        title: '中尺度涡识别',
-        description: '利用深度学习自动识别海洋中的中尺度涡旋。',
+        title: 'R-CNN 系列：两阶段检测',
+        description: 'R-CNN 系列先从图像生成候选区域，再对区域进行分类与边界框回归，经历 R-CNN → Fast R-CNN → Faster R-CNN → Mask R-CNN 的演进。',
         keyPoints: [
-          '涡旋的重要性：热量、动量输运',
-          '传统方法：VG算法',
-          '深度学习方法：U-Net分割',
-          'PSPNet、DeepLabV3+应用'
+          'R-CNN：选择性搜索候选区域 + CNN 特征 + SVM 分类',
+          'Fast R-CNN：整图 CNN 提取特征，RoI Pooling 共享计算',
+          'Faster R-CNN：RPN 区域建议网络端到端生成候选框',
+          'Mask R-CNN：增加 Mask 分支实现像素级实例分割'
         ],
-        image: getImagePath('/images/eddy-detection.png')
+        image: getImagePath('/images/2026/ch9-4-rcnn-evolution.svg')
+      },
+      {
+        id: 'ch9-5',
+        title: 'SSD 与 YOLO：单阶段检测器',
+        description: '单阶段检测器直接在特征图上完成分类与框回归，速度更快、适合实时应用；SSD 强调多尺度特征，YOLO 将图像划分为 S×S 网格。',
+        keyPoints: [
+          'SSD：多尺度特征图检测，小目标用大特征图',
+          'YOLO：You Only Look Once，每个网格预测 B 个框',
+          '单阶段 vs 两阶段：速度与精度的权衡',
+          '海洋应用：岸线监控、浮标检测、实时海况识别'
+        ],
+        image: getImagePath('/images/2026/ch9-5-ssd-yolo.svg')
+      },
+      {
+        id: 'ch9-6',
+        title: '中尺度涡旋识别：语义分割与三维结构',
+        description: '中尺度涡对热量、动量与营养盐输运至关重要；利用 SSHA 图像与 U-Net 类分割网络可自动识别涡旋，3D-U-Res-Net 进一步解析三维结构。',
+        keyPoints: [
+          '传统方法：VG 矢量几何涡旋检测算法，提供训练标签',
+          '深度学习方法：PSPNet、DeepLabV3+、BiSeNet 语义分割',
+          'STCC 区域识别数量：VG 172，PSPNet 185，DeepLabV3+ 184，BiSeNet 188',
+          '3D-U-Res-Net：融合 3D U-Net 与 ResNet 识别涡旋三维结构'
+        ],
+        image: getImagePath('/images/2026/ch9-6-eddy.svg')
       }
     ]
   },
   {
     id: 'ch10',
-    title: '物理约束神经网络',
-    subtitle: 'Physics-Informed Neural Networks',
-    description: 'PINN将物理方程嵌入神经网络，提高模型的物理一致性',
+    title: '人工智能前沿 - 智能天气预报',
+    subtitle: 'AI Weather Forecasting',
+    description: 'AI 气象大模型发展图谱、3D 神经网络、次季节预测与模型挑战',
     hours: 1,
     type: 'theory',
-    contentHidden: true,
     sections: [
       {
         id: 'ch10-1',
-        title: 'PINN简介',
-        description: '物理信息神经网络将物理知识嵌入AI模型，实现数据+物理双驱动。',
+        title: '为什么气象是 AI 的试验场',
+        description: '气象数据海量且开放、地球系统高度复杂、预测精度可量化评估，使智能天气预报成为 AI for Science 最具代表性的突破口。',
         keyPoints: [
-          '纯数据驱动 vs 物理约束',
-          '观测偏置、引导偏置、学习偏置',
-          'PINN优势：计算快速、物理一致性',
-          '适用于不规则边界和复杂几何'
+          '数据量：2020 年超过 100PB，2030 年接近 350PB',
+          '多圈层、多尺度、多过程耦合的复杂系统',
+          'RMSE 等指标为 AI 能力提供可检验的基准',
+          'AI 推理速度快、能耗低，具有显著社会经济价值'
         ],
-        image: getImagePath('/images/pinn-concept.png')
+        image: getImagePath('/images/2026/ch10-1-why-weather.svg')
       },
       {
         id: 'ch10-2',
-        title: '热传导方程求解',
-        description: '以一维热传导方程为例，展示PINN的基本原理。',
+        title: 'AI 气象大模型发展图谱',
+        description: '从 MetNet、FourCastNet 到 Pangu-Weather、GraphCast、AIFS、NeuralGCM 与 ClimaX，气象大模型在预报精度与推理效率上快速突破。',
         keyPoints: [
-          '热传导方程：∂T/∂t = α·∂²T/∂l²',
-          '初始条件与边界条件',
-          '数值方法求解（差分法）',
-          'CFL条件限制'
+          'Pangu-Weather：39 年 ERA5 训练，单 GPU 推理仅 1.4 秒',
+          'Pangu 比业务化 IFS 快 10000 倍以上',
+          'FourCastNet：ViT 架构，22 节点秒，约 IFS 的 45000 倍',
+          'GraphCast / AIFS / NeuralGCM：图网络、业务化与混合模型',
+          '中国气象局 AIM-FDP 人工智能气象预报大模型示范计划'
         ],
-        codeExample: `# 热传导方程数值求解
-import numpy as np
-
-# 参数设置
-alpha = 0.01  # 热传导系数
-dt = 0.01     # 时间步长
-dl = 0.1      # 空间步长
-
-# 初始条件
-T = np.sin(np.pi * l)
-
-# 时间迭代
-for n in range(nt):
-    T_new = T.copy()
-    T_new[1:-1] = T[1:-1] + dt * alpha / dl**2 * (
-        T[:-2] - 2*T[1:-1] + T[2:]
-    )
-    T = T_new`
+        image: getImagePath('/images/2026/ch10-2-model-zoo.svg')
       },
       {
         id: 'ch10-3',
-        title: 'PINN代价函数',
-        description: 'PINN的代价函数包含数据项和物理项两部分。',
+        title: '关键技术：从 Transformer 到 3D 模型',
+        description: 'Transformer 与 ViT 从 NLP、视觉迁移到气象；3D 神经网络、编码-解码与预训练微调成为气象大模型的核心结构。',
         keyPoints: [
-          'J_data：数据拟合误差',
-          'J_phys：物理方程残差',
-          'J = J_data + J_phys',
-          '配点（Collocation Points）'
+          'Transformer（2017）→ ViT（2020）：注意力跨模态迁移',
+          '3D 神经网络建模多变量与垂直层',
+          '数据驱动模型与混合模型（AI + 物理动力核心）并行发展',
+          'ClimaX：多源数据统一主干预训练 + 下游微调'
         ],
-        codeExample: `# PINN代价函数
-# 数据约束
-J_data = torch.mean((T_pred - T_true)**2)
-
-# 物理约束（热传导方程）
-dT_dt = torch.autograd.grad(T_pred, t, 
-    create_graph=True)[0]
-d2T_dl2 = torch.autograd.grad(dT_dl, l, 
-    create_graph=True)[0]
-residual = dT_dt - alpha * d2T_dl2
-J_phys = torch.mean(residual**2)
-
-# 总代价函数
-loss = J_data + weight_phys * J_phys`
+        image: getImagePath('/images/2026/ch10-3-transformer-to-3d.svg')
       },
       {
         id: 'ch10-4',
-        title: 'PINN vs 传统NN',
-        description: '对比PINN与传统神经网络在求解PDE时的差异。',
+        title: '次季节至季节预测：ClimFurn-S2S',
+        description: 'S2S 预测面临平滑性与误差累积两大挑战；ClimFurn-S2S 通过气候平均态融合与 UD-ViT 扩散主干，在多个变量上优于 ECMWF-S2S 与 ClimaX。',
         keyPoints: [
-          '传统NN受采样数量限制',
-          'PINN可预测未知区域',
-          'PINN对噪声更鲁棒',
-          '物理一致性保证'
+          '挑战①平滑性：预报越久、细节越模糊',
+          '挑战②误差累积：长期积分逐渐偏离真实气候态',
+          '气候平均态融合训练：辅助超长时序预报',
+          'UD-ViT + 扩散块：注入噪声、拟合输运方程，缓解模糊',
+          'RMSE 比 ECMWF-S2S 平均低 21%，比 ClimaX 低 10%'
         ],
-        image: getImagePath('/images/pinn-vs-nn.png')
+        image: getImagePath('/images/2026/ch10-4-s2s.svg')
+      },
+      {
+        id: 'ch10-5',
+        title: '气象大模型的缺陷与挑战',
+        description: '当前 AI 气象大模型仍存在忽略极值、模型崩溃、可解释性不足与分辨率变量受限等问题，需要引入方程、因果与领域知识约束。',
+        keyPoints: [
+          '忽略极值：模型倾向输出平滑均值，难以预报极端事件',
+          '模型崩溃：长时积分误差累积，结构逐渐失真',
+          '可解释性不足：可能学到虚假的时空关联',
+          '分辨率与变量局限：垂直层数与空间分辨率仍低于 IFS',
+          '应对：方程约束、因果约束、领域知识、统一地球系统大模型'
+        ],
+        image: getImagePath('/images/2026/ch10-5-challenges.svg')
+      }
+    ]
+  },
+  {
+    id: 'ch11',
+    title: '物理约束神经网络',
+    subtitle: 'Physics-Informed Neural Networks',
+    description: 'PINN 原理、热传导方程、数据+物理代价函数与海洋物理约束新范式',
+    hours: 1,
+    type: 'theory',
+    sections: [
+      {
+        id: 'ch11-1',
+        title: 'AI + 物理约束：新型范式',
+        description: '在强动力约束的数值同化与弱机制约束的纯数据驱动之间，物理信息神经网络代表“强数据驱动 + 弱机制约束”的新型范式。',
+        keyPoints: [
+          '数值同化：强动力约束；纯数据驱动：弱机制约束',
+          '观测偏置：用大量观测数据覆盖参数空间',
+          '引导偏置：设计网络结构反映物理性质（如 CNN 平移不变）',
+          '学习偏置：通过代价函数或软约束嵌入物理规律'
+        ],
+        image: getImagePath('/images/2026/ch11-1-paradigm.svg')
+      },
+      {
+        id: 'ch11-2',
+        title: 'PINN 原理与优势',
+        description: '物理信息神经网络是内嵌物理知识的神经网络，通过引入偏微分方程约束，使模型同时具备数据驱动优势与物理一致性。',
+        keyPoints: [
+          '定义：内嵌物理知识的神经网络（PINN）',
+          '融合物理模型与数据驱动，适用于不规则边界和复杂几何',
+          '减少对离散化与大量精确数据的依赖',
+          '优势：计算快速、物理一致、网格灵活、数据需求少',
+          '潜在劣势：网络较复杂，需要针对不同问题定制方案'
+        ],
+        image: getImagePath('/images/2026/ch11-2-pinn-concept.svg')
+      },
+      {
+        id: 'ch11-3',
+        title: '一维热传导方程：从数值差分到 PINN',
+        description: '以一维热传导方程 ∂T/∂t = α·∂²T/∂l² 为例，显式差分法受 CFL 条件限制步长；PINN 用神经网络直接表示温度场并嵌入方程约束。',
+        keyPoints: [
+          '热传导方程：∂T/∂t = α · ∂²T/∂l²，α = 0.01 m²/s',
+          '初始条件：T(l, 0) = sin(πl)；边界条件：两端 T = 0',
+          '数值显式差分：Δt ≤ Δl²/(2α)，受计算能力限制',
+          'PINN 用神经网络表示 T(l, t)，可计算任意坐标处的预测'
+        ],
+        codeExample: `# 一维热传导方程显式差分（矢量化）
+T[:, 0] = np.sin(np.pi * l / l_max)
+for n in range(tm - 1):
+    T[0, n + 1] = 0
+    T[-1, n + 1] = 0
+    T[1:-1, n + 1] = T[1:-1, n] + dt * alpha / dl**2 * (
+        T[:-2, n] - 2 * T[1:-1, n] + T[2:, n]
+    )`,
+        image: getImagePath('/images/2026/ch11-3-heat-equation.svg')
+      },
+      {
+        id: 'ch11-4',
+        title: 'PINN 代价函数：数据项 + 物理项',
+        description: 'PINN 的总损失由数据约束与物理约束组成：边界与初始点作为数据点需要真值，内部配点只需坐标，通过自动微分计算方程残差。',
+        keyPoints: [
+          'J_data：数据点（初始/边界）的拟合误差',
+          'J_phys：内部配点上的 PDE 残差均方',
+          'J = J_data + weight · J_phys',
+          '数据点需要观测真值；配点不需要观测值，也不受 CFL 限制',
+          '自动微分计算 ∂T/∂t 与 ∂²T/∂l² 嵌入损失函数'
+        ],
+        codeExample: `# PINN 总代价函数
+J_data = torch.mean((T_pred - T_true) ** 2)
+
+dT_dt = torch.autograd.grad(T_pred, t, create_graph=True)[0]
+d2T_dl2 = torch.autograd.grad(dT_dl, l, create_graph=True)[0]
+residual = dT_dt - alpha * d2T_dl2
+J_phys = torch.mean(residual ** 2)
+
+loss = J_data + weight_phys * J_phys`,
+        image: getImagePath('/images/2026/ch11-4-pinn-loss.svg')
+      },
+      {
+        id: 'ch11-5',
+        title: 'PINN vs 传统 NN 与未来方向',
+        description: '传统神经网络受采样数量、区域与质量限制，难以预测未知区域且对噪声敏感；PINN 借助物理约束提升外推能力与鲁棒性。',
+        keyPoints: [
+          '传统 NN：需要足够采样点，难以求解未知区域',
+          '传统 NN：对误差敏感，噪声会显著破坏预测',
+          'PINN：数据 + 物理方程，可预测未知区域且对噪声更鲁棒',
+          '未来方向：AI + 物理模型、AI + 物理约束、AI + 可解释性',
+          '从海洋科学中来，途径数据科学，回到海洋科学中去'
+        ],
+        image: getImagePath('/images/2026/ch11-5-pinn-vs-nn.svg')
       }
     ]
   }

@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 500" width="1200" height="500">
+<defs>
+  <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0" stop-color="#020617"/>
+    <stop offset="0.55" stop-color="#061325"/>
+    <stop offset="1" stop-color="#0a0a23"/>
+  </linearGradient>
+  <linearGradient id="panel" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="rgba(15,23,42,0.88)"/>
+    <stop offset="1" stop-color="rgba(2,6,23,0.72)"/>
+  </linearGradient>
+  <linearGradient id="fadeCyan" x1="0" y1="0" x2="1" y2="0">
+    <stop offset="0" stop-color="#22d3ee" stop-opacity="0"/>
+    <stop offset="0.5" stop-color="#22d3ee" stop-opacity="0.65"/>
+    <stop offset="1" stop-color="#22d3ee" stop-opacity="0"/>
+  </linearGradient>
+  <linearGradient id="barCyan" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#67e8f9"/>
+    <stop offset="1" stop-color="#0891b2"/>
+  </linearGradient>
+  <linearGradient id="barBlue" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#93c5fd"/>
+    <stop offset="1" stop-color="#2563eb"/>
+  </linearGradient>
+  <linearGradient id="barViolet" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#c4b5fd"/>
+    <stop offset="1" stop-color="#7c3aed"/>
+  </linearGradient>
+  <linearGradient id="barAmber" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#fde68a"/>
+    <stop offset="1" stop-color="#d97706"/>
+  </linearGradient>
+  <linearGradient id="barPink" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#fbcfe8"/>
+    <stop offset="1" stop-color="#db2777"/>
+  </linearGradient>
+  <linearGradient id="ocean" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#0e7490" stop-opacity="0.55"/>
+    <stop offset="1" stop-color="#020617" stop-opacity="0.05"/>
+  </linearGradient>
+  <filter id="glow" x="-60%" y="-60%" width="220%" height="220%">
+    <feGaussianBlur stdDeviation="4" result="b"/>
+    <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+  </filter>
+  <filter id="soft" x="-40%" y="-40%" width="180%" height="180%">
+    <feGaussianBlur stdDeviation="8"/>
+  </filter>
+  <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+    <path d="M 40 0 L 0 0 0 40" fill="none" stroke="rgba(56,189,248,0.07)" stroke-width="1"/>
+  </pattern>
+  <pattern id="dots" width="18" height="18" patternUnits="userSpaceOnUse">
+    <circle cx="2" cy="2" r="1" fill="rgba(148,163,184,0.22)"/>
+  </pattern>
+  <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+    <path d="M 0 0 L 10 5 L 0 10 z" fill="#7dd3fc"/>
+  </marker>
+  <marker id="arrPink" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+    <path d="M 0 0 L 10 5 L 0 10 z" fill="#f472b6"/>
+  </marker>
+  <marker id="arrAmber" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+    <path d="M 0 0 L 10 5 L 0 10 z" fill="#fbbf24"/>
+  </marker>
+  <marker id="arrGreen" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+    <path d="M 0 0 L 10 5 L 0 10 z" fill="#34d399"/>
+  </marker>
+</defs>
+
+<rect width="1200" height="500" fill="url(#bg)"/>
+<rect width="1200" height="500" fill="url(#grid)" opacity="0.55"/>
+<circle cx="1030" cy="80" r="220" fill="#34d399" opacity="0.06" filter="url(#soft)"/>
+<circle cx="150" cy="440" r="200" fill="#3b82f6" opacity="0.05" filter="url(#soft)"/>
+<line x1="0" y1="0" x2="1200" y2="0" stroke="#34d399" stroke-opacity="0.25" stroke-width="2"/>
+<path d="M 48 26 L 48 16 L 140 16" fill="none" stroke="#34d399" stroke-width="2" opacity="0.6"/>
+<path d="M 1152 474 L 1152 484 L 1060 484" fill="none" stroke="#34d399" stroke-width="2" opacity="0.6"/>
+<rect x="48" y="38" width="116" height="26" rx="13" fill="#34d399" fill-opacity="0.14" stroke="#34d399" stroke-opacity="0.55"/><text x="106.0" y="56" font-family="'Microsoft YaHei','PingFang SC','Noto Sans SC','Segoe UI',sans-serif" font-size="12" font-weight="700" fill="#34d399" text-anchor="middle" >CH9 · 海洋识别</text><text x="48" y="92" font-family="'Microsoft YaHei','PingFang SC','Noto Sans SC','Segoe UI',sans-serif" font-size="24" font-weight="700" fill="#f1f5f9" text-anchor="start" >从分类到分割：海洋视觉任务谱系</text><text x="1152" y="58" font-family="'Microsoft YaHei','PingFang SC','Noto Sans SC','Segoe UI',sans-serif" font-size="12" font-weight="600" fill="#7dd3fc" text-anchor="end" letter-spacing="2">RECOGNITION TASKS</text><text x="1152" y="86" font-family="'Microsoft YaHei','PingFang SC','Noto Sans SC','Segoe UI',sans-serif" font-size="10" font-weight="500" fill="#94a3b8" text-anchor="end" letter-spacing="2" opacity="0.65">AI OCEANOGRAPHY · 2026</text><line x1="48" y1="104" x2="1152" y2="104" stroke="#1e293b" stroke-width="1.2" stroke-linecap="round"/><rect x="48" y="102" width="120" height="3" rx="1.5" fill="#34d399" opacity="0.75"/><rect x="48" y="128" width="262" height="220" rx="12" fill="url(#panel)" stroke="#22d3ee" stroke-width="1.2" /><text x="179" y="156" font-family="'Microsoft YaHei','PingFang SC','Noto Sans SC','Segoe UI',sans-serif" font-size="15" font-weight="700" fill="#22d3ee" text-anchor="middle" >图像分类</text><text x="179" y="178" font-family="'Microsoft YaHei','PingFang SC','Noto Sans SC','Segoe UI',sans-serif" font-size="10" font-weight="500" fill="#94a3b8" text-anchor="middle" >只判断类别</text><rect x="120" y="194" width="28" height="28" fill="rgba(34,211,238,0.15)" stroke="rgba(2,6,23,0.5)"/><rect x="148" y="194" width="28" height="28" fill="rgba(34,211,238,0.40)" stroke="rgba(2,6,23,0.5)"/><rect x="176" y="194" width="28" height="28" fill="rgba(34,211,238,0.50)" stroke="rgba(2,6,23,0.5)"/><rect x="204" y="194" width="28" height="28" fill="rgba(34,211,238,0.39)" stroke="rgba(2,6,23,0.5)"/><rect x="120" y="222" width="28" height="28" fill="rgba(34,211,238,0.46)" stroke="rgba(2,6,23,0.5)"/><rect x="148" y="222" width="28" height="28" fill="rgba(34,211,238,0.48)" stroke="rgba(2,6,23,0.5)"/><rect x="176" y="222" width="28" height="28" fill="rgba(34,211,238,0.30)" stroke="rgba(2,6,23,0.5)"/><rect x="204" y="222" width="28" height="28" fill="rgba(34,211,238,0.27)" stroke="rgba(2,6,23,0.5)"/><rect x="120" y="250" width="28" height="28" fill="rgba(34,211,238,0.43)" stroke="rgba(2,6,23,0.5)"/><rect x="148" y="250" width="28" height="28" fill="rgba(34,211,238,0.20)" stroke="rgba(2,6,23,0.5)"/><rect x="176" y="250" width="28" height="28" fill="rgba(34,211,238,0.36)" stroke="rgba(2,6,23,0.5)"/><rect x="204" y="250" width="28" height="28" fill="rgba(34,211,238,0.50)" stroke="rgba(2,6,23,0.5)"/><text x="179" y="300" font-family="'Cascadia Code','Consolas','Menlo',monospace" font-size="12" font-weight="600" fill="#22d3ee" text-anchor="middle" >P(涡旋) = 0.93</text><text x="179" y="334" font-family="'Microsoft YaHei','PingFang SC','Noto Sans SC','Segoe UI',sans-serif" font-size="10" font-weight="500" fill="#94a3b8" text-anchor="middle" >涡旋 / 非涡旋</text><rect x="330" y="128" width="262" height="220" rx="12" fill="url(#panel)" stroke="#60a5fa" stroke-width="1.2" /><text x="461" y="156" font-family="'Microsoft YaHei','PingFang SC','Noto Sans SC','Segoe UI',sans-serif" font-size="15" font-weight="700" fill="#60a5fa" text-anchor="middle" >目标检测</text><text x="461" y="178" font-family="'Microsoft YaHei','PingFang SC','Noto Sans SC','Segoe UI',sans-serif" font-size="10" font-weight="500" fill="#94a3b8" text-anchor="middle" >类别 + 位置</text><rect x="402" y="194" width="28" height="28" fill="rgba(34,211,238,0.44)" stroke="rgba(2,6,23,0.5)"/><rect x="430" y="194" width="28" height="28" fill="rgba(34,211,238,0.49)" stroke="rgba(2,6,23,0.5)"/><rect x="458" y="194" width="28" height="28" fill="rgba(34,211,238,0.33)" stroke="rgba(2,6,23,0.5)"/><rect x="486" y="194" width="28" height="28" fill="rgba(34,211,238,0.24)" stroke="rgba(2,6,23,0.5)"/><rect x="402" y="222" width="28" height="28" fill="rgba(34,211,238,0.45)" stroke="rgba(2,6,23,0.5)"/><rect x="430" y="222" width="28" height="28" fill="rgba(34,211,238,0.23)" stroke="rgba(2,6,23,0.5)"/><rect x="458" y="222" width="28" height="28" fill="rgba(34,211,238,0.34)" stroke="rgba(2,6,23,0.5)"/><rect x="486" y="222" width="28" height="28" fill="rgba(34,211,238,0.49)" stroke="rgba(2,6,23,0.5)"/><rect x="402" y="250" width="28" height="28" fill="rgba(34,211,238,0.17)" stroke="rgba(2,6,23,0.5)"/><rect x="430" y="250" width="28" height="28" fill="rgba(34,211,238,0.41)" stroke="rgba(2,6,23,0.5)"/><rect x="458" y="250" width="28" height="28" fill="rgba(34,211,238,0.50)" stroke="rgba(2,6,23,0.5)"/><rect x="486" y="250" width="28" height="28" fill="rgba(34,211,238,0.37)" stroke="rgba(2,6,23,0.5)"/><rect x="424" y="210" width="80" height="56" fill="none" stroke="#fbbf24" stroke-width="2.5" stroke-dasharray="5 3"/><text x="461" y="300" font-family="'Cascadia Code','Consolas','Menlo',monospace" font-size="10" font-weight="600" fill="#fbbf24" text-anchor="middle" >[x,y,w,h, 涡旋, 0.92]</text><text x="461" y="334" font-family="'Microsoft YaHei','PingFang SC','Noto Sans SC','Segoe UI',sans-serif" font-size="10" font-weight="500" fill="#94a3b8" text-anchor="middle" >边界框</text><rect x="612" y="128" width="262" height="220" rx="12" fill="url(#panel)" stroke="#a78bfa" stroke-width="1.2" /><text x="743" y="156" font-family="'Microsoft YaHei','PingFang SC','Noto Sans SC','Segoe UI',sans-serif" font-size="15" font-weight="700" fill="#a78bfa" text-anchor="middle" >语义分割</text><text x="743" y="178" font-family="'Microsoft YaHei','PingFang SC','Noto Sans SC','Segoe UI',sans-serif" font-size="10" font-weight="500" fill="#94a3b8" text-anchor="middle" >逐像素分类</text><rect x="684" y="194" width="28" height="28" fill="rgba(34,211,238,0.47)" stroke="rgba(2,6,23,0.5)"/><rect x="712" y="194" width="28" height="28" fill="rgba(34,211,238,0.27)" stroke="rgba(2,6,23,0.5)"/><rect x="740" y="194" width="28" height="28" fill="rgba(34,211,238,0.30)" stroke="rgba(2,6,23,0.5)"/><rect x="768" y="194" width="28" height="28" fill="rgba(34,211,238,0.48)" stroke="rgba(2,6,23,0.5)"/><rect x="684" y="222" width="28" height="28" fill="rgba(34,211,238,0.16)" stroke="rgba(2,6,23,0.5)"/><rect x="712" y="222" width="28" height="28" fill="rgba(34,211,238,0.39)" stroke="rgba(2,6,23,0.5)"/><rect x="740" y="222" width="28" height="28" fill="rgba(34,211,238,0.50)" stroke="rgba(2,6,23,0.5)"/><rect x="768" y="222" width="28" height="28" fill="rgba(34,211,238,0.40)" stroke="rgba(2,6,23,0.5)"/><rect x="684" y="250" width="28" height="28" fill="rgba(34,211,238,0.46)" stroke="rgba(2,6,23,0.5)"/><rect x="712" y="250" width="28" height="28" fill="rgba(34,211,238,0.49)" stroke="rgba(2,6,23,0.5)"/><rect x="740" y="250" width="28" height="28" fill="rgba(34,211,238,0.31)" stroke="rgba(2,6,23,0.5)"/><rect x="768" y="250" width="28" height="28" fill="rgba(34,211,238,0.26)" stroke="rgba(2,6,23,0.5)"/><circle cx="743" cy="236" r="26" fill="rgba(167,139,250,0.45)" stroke="#a78bfa" stroke-width="2"/><text x="743" y="300" font-family="'Cascadia Code','Consolas','Menlo',monospace" font-size="11" font-weight="600" fill="#a78bfa" text-anchor="middle" >mask: 0 / 1 / 2</text><text x="743" y="334" font-family="'Microsoft YaHei','PingFang SC','Noto Sans SC','Segoe UI',sans-serif" font-size="10" font-weight="500" fill="#94a3b8" text-anchor="middle" >涡旋掩膜</text><rect x="894" y="128" width="262" height="220" rx="12" fill="url(#panel)" stroke="#34d399" stroke-width="1.2" /><text x="1025" y="156" font-family="'Microsoft YaHei','PingFang SC','Noto Sans SC','Segoe UI',sans-serif" font-size="15" font-weight="700" fill="#34d399" text-anchor="middle" >实例分割</text><text x="1025" y="178" font-family="'Microsoft YaHei','PingFang SC','Noto Sans SC','Segoe UI',sans-serif" font-size="10" font-weight="500" fill="#94a3b8" text-anchor="middle" >区分不同实例</text><rect x="966" y="194" width="28" height="28" fill="rgba(34,211,238,0.20)" stroke="rgba(2,6,23,0.5)"/><rect x="994" y="194" width="28" height="28" fill="rgba(34,211,238,0.36)" stroke="rgba(2,6,23,0.5)"/><rect x="1022" y="194" width="28" height="28" fill="rgba(34,211,238,0.50)" stroke="rgba(2,6,23,0.5)"/><rect x="1050" y="194" width="28" height="28" fill="rgba(34,211,238,0.42)" stroke="rgba(2,6,23,0.5)"/><rect x="966" y="222" width="28" height="28" fill="rgba(34,211,238,0.44)" stroke="rgba(2,6,23,0.5)"/><rect x="994" y="222" width="28" height="28" fill="rgba(34,211,238,0.49)" stroke="rgba(2,6,23,0.5)"/><rect x="1022" y="222" width="28" height="28" fill="rgba(34,211,238,0.34)" stroke="rgba(2,6,23,0.5)"/><rect x="1050" y="222" width="28" height="28" fill="rgba(34,211,238,0.23)" stroke="rgba(2,6,23,0.5)"/><rect x="966" y="250" width="28" height="28" fill="rgba(34,211,238,0.46)" stroke="rgba(2,6,23,0.5)"/><rect x="994" y="250" width="28" height="28" fill="rgba(34,211,238,0.25)" stroke="rgba(2,6,23,0.5)"/><rect x="1022" y="250" width="28" height="28" fill="rgba(34,211,238,0.32)" stroke="rgba(2,6,23,0.5)"/><rect x="1050" y="250" width="28" height="28" fill="rgba(34,211,238,0.49)" stroke="rgba(2,6,23,0.5)"/><circle cx="1014" cy="232" r="22" fill="rgba(52,211,153,0.4)" stroke="#34d399" stroke-width="2"/><circle cx="1054" cy="224" r="18" fill="rgba(244,114,182,0.35)" stroke="#f472b6" stroke-width="2"/><text x="1025" y="300" font-family="'Cascadia Code','Consolas','Menlo',monospace" font-size="11" font-weight="600" fill="#34d399" text-anchor="middle" >instance 1 / 2</text><text x="1025" y="334" font-family="'Microsoft YaHei','PingFang SC','Noto Sans SC','Segoe UI',sans-serif" font-size="10" font-weight="500" fill="#94a3b8" text-anchor="middle" >实例掩膜</text><rect x="48" y="364" width="1104" height="84" rx="12" fill="url(#panel)" stroke="rgba(56,189,248,0.35)" stroke-width="1.2" /><text x="70" y="392" font-family="'Microsoft YaHei','PingFang SC','Noto Sans SC','Segoe UI',sans-serif" font-size="12" font-weight="700" fill="#fbbf24" text-anchor="start" >海洋识别场景</text><text x="70" y="416" font-family="'Microsoft YaHei','PingFang SC','Noto Sans SC','Segoe UI',sans-serif" font-size="11" font-weight="500" fill="#94a3b8" text-anchor="start" >· 沿海数百个监控摄像头 → 拍岸浪自动识别  · 卫星 SSHA → 中尺度涡旋检测与三维结构识别</text><text x="70" y="438" font-family="'Microsoft YaHei','PingFang SC','Noto Sans SC','Segoe UI',sans-serif" font-size="11" font-weight="500" fill="#94a3b8" text-anchor="start" >挑战：尺度变化大 · 遮挡重叠 · 复杂背景 · 实时性要求</text></svg>

@@ -47,3 +47,4 @@ lerna-debug.log*
 AgentRecord.md
 AGENTS.md
 AgentRecord.md
+*.grib2

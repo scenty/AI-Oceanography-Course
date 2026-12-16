@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 500" width="1200" height="500">
+<defs>
+  <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0" stop-color="#020617"/>
+    <stop offset="0.55" stop-color="#061325"/>
+    <stop offset="1" stop-color="#0a0a23"/>
+  </linearGradient>
+  <linearGradient id="panel" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="rgba(15,23,42,0.88)"/>
+    <stop offset="1" stop-color="rgba(2,6,23,0.72)"/>
+  </linearGradient>
+  <linearGradient id="fadeCyan" x1="0" y1="0" x2="1" y2="0">
+    <stop offset="0" stop-color="#22d3ee" stop-opacity="0"/>
+    <stop offset="0.5" stop-color="#22d3ee" stop-opacity="0.65"/>
+    <stop offset="1" stop-color="#22d3ee" stop-opacity="0"/>
+  </linearGradient>
+  <linearGradient id="barCyan" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#67e8f9"/>
+    <stop offset="1" stop-color="#0891b2"/>
+  </linearGradient>
+  <linearGradient id="barBlue" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#93c5fd"/>
+    <stop offset="1" stop-color="#2563eb"/>
+  </linearGradient>
+  <linearGradient id="barViolet" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#c4b5fd"/>
+    <stop offset="1" stop-color="#7c3aed"/>
+  </linearGradient>
+  <linearGradient id="barAmber" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#fde68a"/>
+    <stop offset="1" stop-color="#d97706"/>
+  </linearGradient>
+  <linearGradient id="barPink" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#fbcfe8"/>
+    <stop offset="1" stop-color="#db2777"/>
+  </linearGradient>
+  <linearGradient id="ocean" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#0e7490" stop-opacity="0.55"/>
+    <stop offset="1" stop-color="#020617" stop-opacity="0.05"/>
+  </linearGradient>
+  <filter id="glow" x="-60%" y="-60%" width="220%" height="220%">
+    <feGaussianBlur stdDeviation="4" result="b"/>
+    <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+  </filter>
+  <filter id="soft" x="-40%" y="-40%" width="180%" height="180%">
+    <feGaussianBlur stdDeviation="8"/>
+  </filter>
+  <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+    <path d="M 40 0 L 0 0 0 40" fill="none" stroke="rgba(56,189,248,0.07)" stroke-width="1"/>
+  </pattern>
+  <pattern id="dots" width="18" height="18" patternUnits="userSpaceOnUse">
+    <circle cx="2" cy="2" r="1" fill="rgba(148,163,184,0.22)"/>
+  </pattern>
+  <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+    <path d="M 0 0 L 10 5 L 0 10 z" fill="#7dd3fc"/>
+  </marker>
+  <marker id="arrPink" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+    <path d="M 0 0 L 10 5 L 0 10 z" fill="#f472b6"/>
+  </marker>
+  <marker id="arrAmber" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+    <path d="M 0 0 L 10 5 L 0 10 z" fill="#fbbf24"/>
+  </marker>
+  <marker id="arrGreen" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+    <path d="M 0 0 L 10 5 L 0 10 z" fill="#34d399"/>
+  </marker>
+</defs>
+
+<rect width="1200" height="500" fill="url(#bg)"/>
+<rect width="1200" height="500" fill="url(#grid)" opacity="0.55"/>
+<circle cx="1030" cy="80" r="220" fill="#34d399" opacity="0.06" filter="url(#soft)"/>
+<circle cx="150" cy="440" r="200" fill="#3b82f6" opacity="0.05" filter="url(#soft)"/>
+<line x1="0" y1="0" x2="1200" y2="0" stroke="#34d399" stroke-opacity="0.25" stroke-width="2"/>
+<path d="M 48 26 L 48 16 L 140 16" fill="none" stroke="#34d399" stroke-width="2" opacity="0.6"/>
+<path d="M 1152 474 L 1152 484 L 1060 484" fill="none" stroke="#34d399" stroke-width="2" opacity="0.6"/>
+<rect x="48" y="38" width="116" height="26" rx="13" fill="#34d399" fill-opacity="0.14" stroke="#34d399" stroke-opacity="0.55"/><text x="106.0" y="56" font-family="'Microsoft YaHei','PingFang SC','Noto Sans SC','Segoe UI',sans-serif" font-size="12" font-weight="700" fill="#34d399" text-anchor="middle" >CH9 · 海洋识别</text><text x="48" y="92" font-family="'Microsoft YaHei','PingFang SC','Noto Sans SC','Segoe UI',sans-serif" font-size="24" font-weight="700" fill="#f1f5f9" text-anchor="start" >中尺度涡旋识别：语义分割与三维结构</text><text x="1152" y="58" font-family="'Microsoft YaHei','PingFang SC','Noto Sans SC','Segoe UI',sans-serif" font-size="12" font-weight="600" fill="#7dd3fc" text-anchor="end" letter-spacing="2">OCEAN EDDY DETECTION</text><text x="1152" y="86" font-family="'Microsoft YaHei','PingFang SC','Noto Sans SC','Segoe UI',sans-serif" font-size="10" font-weight="500" fill="#94a3b8" text-anchor="end" letter-spacing="2" opacity="0.65">AI OCEANOGRAPHY · 2026</text><line x1="48" y1="104" x2="1152" y2="104" stroke="#1e293b" stroke-width="1.2" stroke-linecap="round"/><rect x="48" y="102" width="120" height="3" rx="1.5" fill="#34d399" opacity="0.75"/><rect x="48" y="128" width="510" height="316" rx="12" fill="url(#ocean)" stroke="rgba(34,211,238,0.35)" stroke-width="1.2" /><text x="70" y="154" font-family="'Microsoft YaHei','PingFang SC','Noto Sans SC','Segoe UI',sans-serif" font-size="12" font-weight="700" fill="#22d3ee" text-anchor="start" >SSHA 海表面高度异常 → 涡旋分割</text><rect x="68" y="172" width="48" height="36" fill="rgba(34,211,238,0.21)"/><rect x="116" y="172" width="48" height="36" fill="rgba(34,211,238,0.26)"/><rect x="164" y="172" width="48" height="36" fill="rgba(244,114,182,0.40)"/><rect x="212" y="172" width="48" height="36" fill="rgba(244,114,182,0.42)"/><rect x="260" y="172" width="48" height="36" fill="rgba(244,114,182,0.41)"/><rect x="308" y="172" width="48" height="36" fill="rgba(244,114,182,0.36)"/><rect x="356" y="172" width="48" height="36" fill="rgba(34,211,238,0.22)"/><rect x="404" y="172" width="48" height="36" fill="rgba(34,211,238,0.16)"/><rect x="452" y="172" width="48" height="36" fill="rgba(34,211,238,0.11)"/><rect x="68" y="208" width="48" height="36" fill="rgba(244,114,182,0.37)"/><rect x="116" y="208" width="48" height="36" fill="rgba(244,114,182,0.41)"/><rect x="164" y="208" width="48" height="36" fill="rgba(244,114,182,0.42)"/><rect x="212" y="208" width="48" height="36" fill="rgba(244,114,182,0.39)"/><rect x="260" y="208" width="48" height="36" fill="rgba(34,211,238,0.26)"/><rect x="308" y="208" width="48" height="36" fill="rgba(34,211,238,0.20)"/><rect x="356" y="208" width="48" height="36" fill="rgba(34,211,238,0.14)"/><rect x="404" y="208" width="48" height="36" fill="rgba(34,211,238,0.10)"/><rect x="452" y="208" width="48" height="36" fill="rgba(34,211,238,0.08)"/><rect x="68" y="244" width="48" height="36" fill="rgba(244,114,182,0.42)"/><rect x="116" y="244" width="48" height="36" fill="rgba(244,114,182,0.41)"/><rect x="164" y="244" width="48" height="36" fill="rgba(244,114,182,0.37)"/><rect x="212" y="244" width="48" height="36" fill="rgba(34,211,238,0.23)"/><rect x="260" y="244" width="48" height="36" fill="rgba(34,211,238,0.17)"/><rect x="308" y="244" width="48" height="36" fill="rgba(34,211,238,0.12)"/><rect x="356" y="244" width="48" height="36" fill="rgba(34,211,238,0.09)"/><rect x="404" y="244" width="48" height="36" fill="rgba(34,211,238,0.08)"/><rect x="452" y="244" width="48" height="36" fill="rgba(34,211,238,0.11)"/><rect x="68" y="280" width="48" height="36" fill="rgba(244,114,182,0.40)"/><rect x="116" y="280" width="48" height="36" fill="rgba(244,114,182,0.35)"/><rect x="164" y="280" width="48" height="36" fill="rgba(34,211,238,0.21)"/><rect x="212" y="280" width="48" height="36" fill="rgba(34,211,238,0.15)"/><rect x="260" y="280" width="48" height="36" fill="rgba(34,211,238,0.10)"/><rect x="308" y="280" width="48" height="36" fill="rgba(34,211,238,0.08)"/><rect x="356" y="280" width="48" height="36" fill="rgba(34,211,238,0.09)"/><rect x="404" y="280" width="48" height="36" fill="rgba(34,211,238,0.13)"/><rect x="452" y="280" width="48" height="36" fill="rgba(34,211,238,0.18)"/><rect x="68" y="316" width="48" height="36" fill="rgba(34,211,238,0.25)"/><rect x="116" y="316" width="48" height="36" fill="rgba(34,211,238,0.19)"/><rect x="164" y="316" width="48" height="36" fill="rgba(34,211,238,0.13)"/><rect x="212" y="316" width="48" height="36" fill="rgba(34,211,238,0.09)"/><rect x="260" y="316" width="48" height="36" fill="rgba(34,211,238,0.08)"/><rect x="308" y="316" width="48" height="36" fill="rgba(34,211,238,0.10)"/><rect x="356" y="316" width="48" height="36" fill="rgba(34,211,238,0.15)"/><rect x="404" y="316" width="48" height="36" fill="rgba(34,211,238,0.21)"/><rect x="452" y="316" width="48" height="36" fill="rgba(34,211,238,0.27)"/><rect x="68" y="352" width="48" height="36" fill="rgba(34,211,238,0.16)"/><rect x="116" y="352" width="48" height="36" fill="rgba(34,211,238,0.11)"/><rect x="164" y="352" width="48" height="36" fill="rgba(34,211,238,0.08)"/><rect x="212" y="352" width="48" height="36" fill="rgba(34,211,238,0.09)"/><rect x="260" y="352" width="48" height="36" fill="rgba(34,211,238,0.12)"/><rect x="308" y="352" width="48" height="36" fill="rgba(34,211,238,0.17)"/><rect x="356" y="352" width="48" height="36" fill="rgba(34,211,238,0.23)"/><rect x="404" y="352" width="48" height="36" fill="rgba(244,114,182,0.37)"/><rect x="452" y="352" width="48" height="36" fill="rgba(244,114,182,0.41)"/><circle cx="188" cy="264" r="44" fill="none" stroke="#34d399" stroke-width="2.2" stroke-dasharray="5 4"/><circle cx="188" cy="264" r="34" fill="#34d399" opacity="0.18"/><text x="188" y="268" font-family="'Microsoft YaHei','PingFang SC','Noto Sans SC','Segoe UI',sans-serif" font-size="12" font-weight="700" fill="#34d399" text-anchor="middle" >涡</text><circle cx="332" cy="306" r="36" fill="none" stroke="#22d3ee" stroke-width="2.2" stroke-dasharray="5 4"/><circle cx="332" cy="306" r="26" fill="#22d3ee" opacity="0.18"/><text x="332" y="310" font-family="'Microsoft YaHei','PingFang SC','Noto Sans SC','Segoe UI',sans-serif" font-size="12" font-weight="700" fill="#22d3ee" text-anchor="middle" >涡</text><circle cx="430" cy="232" r="42" fill="none" stroke="#f472b6" stroke-width="2.2" stroke-dasharray="5 4"/><circle cx="430" cy="232" r="32" fill="#f472b6" opacity="0.18"/><text x="430" y="236" font-family="'Microsoft YaHei','PingFang SC','Noto Sans SC','Segoe UI',sans-serif" font-size="12" font-weight="700" fill="#f472b6" text-anchor="middle" >涡</text><text x="302" y="422" font-family="'Microsoft YaHei','PingFang SC','Noto Sans SC','Segoe UI',sans-serif" font-size="10" font-weight="500" fill="#94a3b8" text-anchor="middle" >标签：VG 矢量几何算法（中心 + 边界）</text><rect x="578" y="128" width="574" height="316" rx="12" fill="url(#panel)" stroke="rgba(56,189,248,0.35)" stroke-width="1.2" /><text x="600" y="154" font-family="'Microsoft YaHei','PingFang SC','Noto Sans SC','Segoe UI',sans-serif" font-size="13" font-weight="700" fill="#a78bfa" text-anchor="start" >STCC 区域 2D 涡旋识别（2015）</text><text x="690" y="204" font-family="'Microsoft YaHei','PingFang SC','Noto Sans SC','Segoe UI',sans-serif" font-size="11" font-weight="600" fill="#f1f5f9" text-anchor="end" >VG</text><rect x="706" y="186" width="326.8" height="26" rx="5" fill="url(#barCyan)" stroke="none" stroke-width="1.2" /><text x="1042.8" y="205" font-family="'Cascadia Code','Consolas','Menlo',monospace" font-size="11" font-weight="700" fill="#22d3ee" text-anchor="start" >172</text><text x="690" y="250" font-family="'Microsoft YaHei','PingFang SC','Noto Sans SC','Segoe UI',sans-serif" font-size="11" font-weight="600" fill="#f1f5f9" text-anchor="end" >PSPNet</text><rect x="706" y="232" width="351.5" height="26" rx="5" fill="url(#barBlue)" stroke="none" stroke-width="1.2" /><text x="1067.5" y="251" font-family="'Cascadia Code','Consolas','Menlo',monospace" font-size="11" font-weight="700" fill="#60a5fa" text-anchor="start" >185</text><text x="690" y="296" font-family="'Microsoft YaHei','PingFang SC','Noto Sans SC','Segoe UI',sans-serif" font-size="11" font-weight="600" fill="#f1f5f9" text-anchor="end" >DeepLabV3+</text><rect x="706" y="278" width="349.59999999999997" height="26" rx="5" fill="url(#barBlue)" stroke="none" stroke-width="1.2" /><text x="1065.6" y="297" font-family="'Cascadia Code','Consolas','Menlo',monospace" font-size="11" font-weight="700" fill="#a78bfa" text-anchor="start" >184</text><text x="690" y="342" font-family="'Microsoft YaHei','PingFang SC','Noto Sans SC','Segoe UI',sans-serif" font-size="11" font-weight="600" fill="#f1f5f9" text-anchor="end" >BiSeNet</text><rect x="706" y="324" width="357.2" height="26" rx="5" fill="url(#barBlue)" stroke="none" stroke-width="1.2" /><text x="1073.2" y="343" font-family="'Cascadia Code','Consolas','Menlo',monospace" font-size="11" font-weight="700" fill="#34d399" text-anchor="start" >188</text><text x="600" y="390" font-family="'Microsoft YaHei','PingFang SC','Noto Sans SC','Segoe UI',sans-serif" font-size="11" font-weight="500" fill="#94a3b8" text-anchor="start" >深度学习分割：PSPNet · DeepLabV3+ · BiSeNet</text><text x="600" y="412" font-family="'Microsoft YaHei','PingFang SC','Noto Sans SC','Segoe UI',sans-serif" font-size="11" font-weight="500" fill="#fbbf24" text-anchor="start" >3D-U-Res-Net：融合 3D U-Net + ResNet 识别涡旋三维结构</text><rect x="760" y="424" width="360" height="26" rx="13.0" fill="#34d399" fill-opacity="0.12" stroke="#34d399" stroke-opacity="0.5" stroke-width="1"/><text x="940.0" y="441.0" font-family="'Microsoft YaHei','PingFang SC','Noto Sans SC','Segoe UI',sans-serif" font-size="10" font-weight="600" fill="#34d399" text-anchor="middle" >热量 / 动量 / 营养盐输运关键过程</text></svg>

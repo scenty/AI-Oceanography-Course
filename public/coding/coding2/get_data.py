@@ -4,11 +4,11 @@ dataset = "reanalysis-era5-single-levels-monthly-means"
 request = {
     "product_type": ["monthly_averaged_reanalysis"],
     "variable": [
-        #"10m_u_component_of_wind",
-        #"10m_v_component_of_wind",
-        "mean_wave_direction",
-        "mean_wave_period",
-        "significant_height_of_combined_wind_waves_and_swell"
+        "10m_u_component_of_wind",
+        "10m_v_component_of_wind",
+        #"mean_wave_direction",
+        #"mean_wave_period",
+        #"significant_height_of_combined_wind_waves_and_swell"
     ],
     "year": [
         "1940", "1941", "1942",
@@ -50,7 +50,8 @@ request = {
     "time": ["00:00"],
     "data_format": "netcdf",
     "download_format": "unarchived",
-    "area": [80, 0, -80, 360]
+    #"area": [40, 100, 0, 130] #SCS
+    "area": [80, 0, -80, 360] #Global
 }
 
 client = cdsapi.Client()

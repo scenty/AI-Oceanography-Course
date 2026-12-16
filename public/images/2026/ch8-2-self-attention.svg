@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 500" width="1200" height="500">
+<defs>
+  <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0" stop-color="#020617"/>
+    <stop offset="0.55" stop-color="#061325"/>
+    <stop offset="1" stop-color="#0a0a23"/>
+  </linearGradient>
+  <linearGradient id="panel" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="rgba(15,23,42,0.88)"/>
+    <stop offset="1" stop-color="rgba(2,6,23,0.72)"/>
+  </linearGradient>
+  <linearGradient id="fadeCyan" x1="0" y1="0" x2="1" y2="0">
+    <stop offset="0" stop-color="#22d3ee" stop-opacity="0"/>
+    <stop offset="0.5" stop-color="#22d3ee" stop-opacity="0.65"/>
+    <stop offset="1" stop-color="#22d3ee" stop-opacity="0"/>
+  </linearGradient>
+  <linearGradient id="barCyan" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#67e8f9"/>
+    <stop offset="1" stop-color="#0891b2"/>
+  </linearGradient>
+  <linearGradient id="barBlue" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#93c5fd"/>
+    <stop offset="1" stop-color="#2563eb"/>
+  </linearGradient>
+  <linearGradient id="barViolet" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#c4b5fd"/>
+    <stop offset="1" stop-color="#7c3aed"/>
+  </linearGradient>
+  <linearGradient id="barAmber" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#fde68a"/>
+    <stop offset="1" stop-color="#d97706"/>
+  </linearGradient>
+  <linearGradient id="barPink" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#fbcfe8"/>
+    <stop offset="1" stop-color="#db2777"/>
+  </linearGradient>
+  <linearGradient id="ocean" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#0e7490" stop-opacity="0.55"/>
+    <stop offset="1" stop-color="#020617" stop-opacity="0.05"/>
+  </linearGradient>
+  <filter id="glow" x="-60%" y="-60%" width="220%" height="220%">
+    <feGaussianBlur stdDeviation="4" result="b"/>
+    <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+  </filter>
+  <filter id="soft" x="-40%" y="-40%" width="180%" height="180%">
+    <feGaussianBlur stdDeviation="8"/>
+  </filter>
+  <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+    <path d="M 40 0 L 0 0 0 40" fill="none" stroke="rgba(56,189,248,0.07)" stroke-width="1"/>
+  </pattern>
+  <pattern id="dots" width="18" height="18" patternUnits="userSpaceOnUse">
+    <circle cx="2" cy="2" r="1" fill="rgba(148,163,184,0.22)"/>
+  </pattern>
+  <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+    <path d="M 0 0 L 10 5 L 0 10 z" fill="#7dd3fc"/>
+  </marker>
+  <marker id="arrPink" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+    <path d="M 0 0 L 10 5 L 0 10 z" fill="#f472b6"/>
+  </marker>
+  <marker id="arrAmber" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+    <path d="M 0 0 L 10 5 L 0 10 z" fill="#fbbf24"/>
+  </marker>
+  <marker id="arrGreen" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+    <path d="M 0 0 L 10 5 L 0 10 z" fill="#34d399"/>
+  </marker>
+</defs>
+
+<rect width="1200" height="500" fill="url(#bg)"/>
+<rect width="1200" height="500" fill="url(#grid)" opacity="0.55"/>
+<circle cx="1030" cy="80" r="220" fill="#a78bfa" opacity="0.06" filter="url(#soft)"/>
+<circle cx="150" cy="440" r="200" fill="#3b82f6" opacity="0.05" filter="url(#soft)"/>
+<line x1="0" y1="0" x2="1200" y2="0" stroke="#a78bfa" stroke-opacity="0.25" stroke-width="2"/>
+<path d="M 48 26 L 48 16 L 140 16" fill="none" stroke="#a78bfa" stroke-width="2" opacity="0.6"/>
+<path d="M 1152 474 L 1152 484 L 1060 484" fill="none" stroke="#a78bfa" stroke-width="2" opacity="0.6"/>
+<rect x="48" y="38" width="125" height="26" rx="13" fill="#a78bfa" fill-opacity="0.14" stroke="#a78bfa" stroke-opacity="0.55"/><text x="110.5" y="56" font-family="'Microsoft YaHei','PingFang SC','Noto Sans SC','Segoe UI',sans-serif" font-size="12" font-weight="700" fill="#a78bfa" text-anchor="middle" >CH8 · 注意力机制</text><text x="48" y="92" font-family="'Microsoft YaHei','PingFang SC','Noto Sans SC','Segoe UI',sans-serif" font-size="24" font-weight="700" fill="#f1f5f9" text-anchor="start" >Self-Attention：序列内部的全局交互</text><text x="1152" y="58" font-family="'Microsoft YaHei','PingFang SC','Noto Sans SC','Segoe UI',sans-serif" font-size="12" font-weight="600" fill="#7dd3fc" text-anchor="end" letter-spacing="2">SELF-ATTENTION</text><text x="1152" y="86" font-family="'Microsoft YaHei','PingFang SC','Noto Sans SC','Segoe UI',sans-serif" font-size="10" font-weight="500" fill="#94a3b8" text-anchor="end" letter-spacing="2" opacity="0.65">AI OCEANOGRAPHY · 2026</text><line x1="48" y1="104" x2="1152" y2="104" stroke="#1e293b" stroke-width="1.2" stroke-linecap="round"/><rect x="48" y="102" width="120" height="3" rx="1.5" fill="#a78bfa" opacity="0.75"/><circle cx="130" cy="190" r="30" fill="url(#panel)" stroke="#22d3ee" stroke-width="1.8" filter="url(#glow)"/><text x="130" y="194.32" font-family="'Microsoft YaHei','PingFang SC','Noto Sans SC','Segoe UI',sans-serif" font-size="12" font-weight="600" fill="#f1f5f9" text-anchor="middle" >x₁</text><circle cx="300" cy="190" r="30" fill="url(#panel)" stroke="#22d3ee" stroke-width="1.8" filter="url(#glow)"/><text x="300" y="194.32" font-family="'Microsoft YaHei','PingFang SC','Noto Sans SC','Segoe UI',sans-serif" font-size="12" font-weight="600" fill="#f1f5f9" text-anchor="middle" >x₂</text><circle cx="470" cy="190" r="30" fill="url(#panel)" stroke="#22d3ee" stroke-width="1.8" filter="url(#glow)"/><text x="470" y="194.32" font-family="'Microsoft YaHei','PingFang SC','Noto Sans SC','Segoe UI',sans-serif" font-size="12" font-weight="600" fill="#f1f5f9" text-anchor="middle" >x₃</text><circle cx="640" cy="190" r="30" fill="url(#panel)" stroke="#22d3ee" stroke-width="1.8" filter="url(#glow)"/><text x="640" y="194.32" font-family="'Microsoft YaHei','PingFang SC','Noto Sans SC','Segoe UI',sans-serif" font-size="12" font-weight="600" fill="#f1f5f9" text-anchor="middle" >x₄</text><circle cx="810" cy="190" r="30" fill="url(#panel)" stroke="#22d3ee" stroke-width="1.8" filter="url(#glow)"/><text x="810" y="194.32" font-family="'Microsoft YaHei','PingFang SC','Noto Sans SC','Segoe UI',sans-serif" font-size="12" font-weight="600" fill="#f1f5f9" text-anchor="middle" >x₅</text><path d="M 130 158 Q 215.0 108 300 158" fill="none" stroke="rgba(244,114,182,0.55)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" /><path d="M 130 158 Q 300.0 94 470 158" fill="none" stroke="rgba(251,191,36,0.55)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" /><path d="M 130 158 Q 385.0 80 640 158" fill="none" stroke="rgba(167,139,250,0.55)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" /><path d="M 130 158 Q 470.0 66 810 158" fill="none" stroke="rgba(34,211,238,0.5)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" /><path d="M 300 158 Q 385.0 108 470 158" fill="none" stroke="rgba(244,114,182,0.55)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" /><path d="M 300 158 Q 470.0 94 640 158" fill="none" stroke="rgba(251,191,36,0.55)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" /><path d="M 300 158 Q 555.0 80 810 158" fill="none" stroke="rgba(167,139,250,0.55)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" /><path d="M 470 158 Q 555.0 108 640 158" fill="none" stroke="rgba(244,114,182,0.55)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" /><path d="M 470 158 Q 640.0 94 810 158" fill="none" stroke="rgba(251,191,36,0.55)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" /><path d="M 640 158 Q 725.0 108 810 158" fill="none" stroke="rgba(244,114,182,0.55)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" /><text x="470" y="132" font-family="'Microsoft YaHei','PingFang SC','Noto Sans SC','Segoe UI',sans-serif" font-size="12" font-weight="600" fill="#94a3b8" text-anchor="middle" >同一序列内部：元素两两交互，捕捉长距离依赖</text><rect x="60" y="300" width="300" height="84" rx="12" fill="url(#panel)" stroke="#60a5fa" stroke-width="1.2" /><rect x="60" y="300" width="4" height="84" rx="2" fill="#60a5fa" opacity="0.85"/><text x="210.0" y="337.0" font-family="'Microsoft YaHei','PingFang SC','Noto Sans SC','Segoe UI',sans-serif" font-size="12" font-weight="600" fill="#f1f5f9" text-anchor="middle" >Q = X·W_Q   K = X·W_K   V = X·W_V</text><text x="210.0" y="360.0" font-family="'Microsoft YaHei','PingFang SC','Noto Sans SC','Segoe UI',sans-serif" font-size="11" font-weight="500" fill="#60a5fa" text-anchor="middle" >由同一输入线性变换得到</text><line x1="362" y1="342" x2="398" y2="342" stroke="#7dd3fc" stroke-width="2" stroke-linecap="round" marker-end="url(#arr)"/><rect x="402" y="300" width="310" height="84" rx="12" fill="url(#panel)" stroke="#a78bfa" stroke-width="1.2" /><rect x="402" y="300" width="4" height="84" rx="2" fill="#a78bfa" opacity="0.85"/><text x="557.0" y="337.0" font-family="'Microsoft YaHei','PingFang SC','Noto Sans SC','Segoe UI',sans-serif" font-size="13" font-weight="600" fill="#f1f5f9" text-anchor="middle" >Attention = softmax(QKᵀ/√dₖ)·V</text><text x="557.0" y="360.0" font-family="'Microsoft YaHei','PingFang SC','Noto Sans SC','Segoe UI',sans-serif" font-size="11" font-weight="500" fill="#a78bfa" text-anchor="middle" >并行矩阵运算</text><line x1="714" y1="342" x2="750" y2="342" stroke="#7dd3fc" stroke-width="2" stroke-linecap="round" marker-end="url(#arr)"/><rect x="754" y="300" width="386" height="84" rx="12" fill="url(#panel)" stroke="#34d399" stroke-width="1.2" /><rect x="754" y="300" width="4" height="84" rx="2" fill="#34d399" opacity="0.85"/><text x="947.0" y="337.0" font-family="'Microsoft YaHei','PingFang SC','Noto Sans SC','Segoe UI',sans-serif" font-size="14" font-weight="600" fill="#f1f5f9" text-anchor="middle" >GPU 并行 · 无时间递归</text><text x="947.0" y="360.0" font-family="'Microsoft YaHei','PingFang SC','Noto Sans SC','Segoe UI',sans-serif" font-size="11" font-weight="500" fill="#34d399" text-anchor="middle" >支持长序列建模</text><rect x="420" y="412" width="360" height="30" rx="15.0" fill="#fbbf24" fill-opacity="0.12" stroke="#fbbf24" stroke-opacity="0.5" stroke-width="1"/><text x="600.0" y="431.0" font-family="'Microsoft YaHei','PingFang SC','Noto Sans SC','Segoe UI',sans-serif" font-size="12" font-weight="600" fill="#fbbf24" text-anchor="middle" >Transformer 的核心组件</text></svg>

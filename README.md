@@ -26,14 +26,15 @@
 - 教学特色与考核方式
 
 ### 3. 课程内容（Course Content）
-- **10 章理论课程**，以 Tab 方式切换浏览
-- 涵盖：人工智能概述、Python 基础、机器学习、神经网络、CNN、RNN、Transformer、强化学习等
-- 部分章节（第 4–10 章）折叠隐藏，仅展示标题
+- **11 章理论课程**（Ch1–Ch11），以 Tab 方式切换浏览，全部章节内容均展开可读
+- 涵盖：人工智能概述、海洋大数据、神经网络基础、PyTorch 基础、深度学习、海洋回归/时序/预测/识别、智能天气预报、物理约束神经网络
+- 第 4–11 章配有 **42 幅未来感 SVG 示意图**（位于 `public/images/2026/`），关键页面提炼为图示 + 要点文字
 
 ### 4. 编程实践（Labs）
-- **5 章实验课程**
-- 提供 `.py` 源码与 `.ipynb` Jupyter 笔记本下载
+- **10 章实验课程**（Coding1–Coding10），对应从基础、数据下载分析、线性模型、手搓 NN、PyTorch、CNN 到重建、时间序列、时空序列、PINN 的完整实践链
+- 提供 `.py` 源码、`.ipynb` 笔记本与轻量数据/模型文件下载
 - 部分实验内嵌 **JupyterLite** 在线环境，可直接在浏览器中运行 Python 代码
+- 需要超大数据集（>1GB，如全球风浪月平均 NetCDF、Argo 数据）的练习不在仓库同步，页面中附有本地运行说明
 
 ### 5. 对外教学（External Teaching）
 - AIO5 论坛、MARINE Summer School 等活动资料与照片
@@ -61,10 +62,10 @@ AI-Oceanography-Course/
 │   └── api/
 │       └── like.js                # EdgeOne Pages Edge Function：点赞计数器（当前使用）
 ├── public/                        # 静态资源（构建时复制到 dist）
-│   ├── images/                    # 课程配图（神经网络、CNN、Transformer 等）
+│   ├── images/                    # 课程配图（含 2026/ 下 42 幅 Ch4–Ch11 未来感 SVG 图示）
 │   ├── files/                     # 教学大纲、PDF 讲义
 │   ├── external-teaching/         # 对外教学活动照片与大纲
-│   ├── coding/                    # 学生编程练习（.py 文件，含 TODO 空待填写）
+│   ├── coding/                    # 学生编程练习（coding1–coding10，含 .py/.ipynb/轻量数据与模型）
 │   ├── notebook/                  # Jupyter 笔记本（学生版，部分空白）
 │   └── likes.json                 # 点赞数数据源
 ├── src/
@@ -87,7 +88,7 @@ AI-Oceanography-Course/
 │   │   ├── Syllabus.tsx           # （已开发，暂未引用）
 │   │   └── Resources.tsx          # （已开发，暂未引用）
 │   ├── data/
-│   │   └── courseContent.ts       # 课程核心数据：10 章理论内容 + 实验代码模板
+│   │   └── courseContent.ts       # 课程核心数据：11 章理论内容 + 未来感图示映射
 │   ├── hooks/
 │   │   └── use-mobile.ts          # 移动端检测 Hook
 │   └── lib/
@@ -137,6 +138,15 @@ npm run preview
 # 代码检查
 npm run lint
 ```
+
+---
+
+## 2026 课程内容更新说明
+
+- 依据 `2026-本科生专业课` 课件更新 Ch4–Ch11 课程内容（PyTorch 基础 → 深度学习 → 海洋重建 → 时序 → 注意力预测 → 识别 → 智能天气预报 → PINN）
+- 为 Ch4–Ch11 各章关键页面制作 42 幅独立 SVG 图示（深色海洋/赛博风格，统一标题、卡片、芯片标签与发光效果）
+- 编程实践扩展为 Coding1–Coding10，本地脚本与轻量资源已归档到 `public/coding/codingX/`
+- 大体积数据集（>1GB，如 `Global_wind_monthly.nc` 等）按要求**不纳入仓库**，相应实验卡片中已注明本地运行与数据获取方式
 
 ---
 

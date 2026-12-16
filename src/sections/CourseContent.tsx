@@ -39,7 +39,7 @@ export function CourseContent() {
           
           <ScrollReveal delay={0.2}>
             <p className="text-slate-400 max-w-2xl mx-auto">
-              基于PDF课件内容，按章节详细讲解人工智能与海洋科学的交叉知识
+              依据 2026 年课程课件整理：关键知识点 + 未来感图示，系统梳理人工智能与海洋科学的交叉内容
             </p>
           </ScrollReveal>
         </div>
@@ -108,7 +108,7 @@ export function CourseContent() {
                           <CardContent className="p-0">
                             {/* Image Section - 仅非隐去时展示 */}
                             {!chapter.contentHidden && section.image && (
-                              <div className="relative h-48 overflow-hidden">
+                              <div className="relative aspect-[12/5] overflow-hidden bg-[#061325]">
                                 <img
                                   src={section.image}
                                   alt={section.title}

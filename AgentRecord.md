@@ -52,3 +52,20 @@
 
 已将 `api/like.mjs` 改为具名导出 `GET` / `POST` / `OPTIONS`（Web fetch 风格）。
 **需把改动 push 到 GitHub 并让 Vercel 重新部署**后才会生效。
+
+---
+
+## 2026-12-17：用户询问「你是什么模型」
+回答：本会话运行于 Grok Build，底层模型为 **deepseek-flash**。无代码改动，README 无需更新。
+
+---
+
+## 2026-12-17：部署 2026 课程完整内容（PPT Ch4–Ch11 + Coding1–Coding10）
+
+用户休息期间完成整站 2026 课程内容更新：
+- 解析本地 `2026-本科生专业课` 下的 `Lect.1`–`Lect.11` 与 `编程练习1.pptx`
+- 更新 `src/data/courseContent.ts`：Ch4–Ch11 取消折叠，补齐要点、章节说明与代码示例（Ch4 PyTorch 基础、Ch5 深度学习、Ch6 海洋回归/重建、Ch7 海洋时序、Ch8 注意力预测、Ch9 海洋识别、Ch10 智能天气预报、Ch11 物理约束神经网络）
+- 为 Ch4–Ch11 关键页面生成 42 幅未来感 SVG（`public/images/2026/`），`CourseContent.tsx` 图片容器调整为 `aspect-[12/5]`
+- `src/sections/Labs.tsx` 扩展为 10 个 Coding Tab（Coding1–Coding10）；本地代码与轻量数据/模型归档至 `public/coding/codingX/`；按要求跳过 >1GB/大体积数据文件并在卡片中注明
+- 构建验证：`npm run build` 通过；浏览器实测 11 个章节 Tab 与 10 个 Coding Tab 均渲染正常，全部 SVG 与下载链接返回 200
+- 更新 `README.md` 课程内容与目录说明

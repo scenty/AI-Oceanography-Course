@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 500" width="1200" height="500">
+<defs>
+  <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0" stop-color="#020617"/>
+    <stop offset="0.55" stop-color="#061325"/>
+    <stop offset="1" stop-color="#0a0a23"/>
+  </linearGradient>
+  <linearGradient id="panel" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="rgba(15,23,42,0.88)"/>
+    <stop offset="1" stop-color="rgba(2,6,23,0.72)"/>
+  </linearGradient>
+  <linearGradient id="fadeCyan" x1="0" y1="0" x2="1" y2="0">
+    <stop offset="0" stop-color="#22d3ee" stop-opacity="0"/>
+    <stop offset="0.5" stop-color="#22d3ee" stop-opacity="0.65"/>
+    <stop offset="1" stop-color="#22d3ee" stop-opacity="0"/>
+  </linearGradient>
+  <linearGradient id="barCyan" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#67e8f9"/>
+    <stop offset="1" stop-color="#0891b2"/>
+  </linearGradient>
+  <linearGradient id="barBlue" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#93c5fd"/>
+    <stop offset="1" stop-color="#2563eb"/>
+  </linearGradient>
+  <linearGradient id="barViolet" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#c4b5fd"/>
+    <stop offset="1" stop-color="#7c3aed"/>
+  </linearGradient>
+  <linearGradient id="barAmber" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#fde68a"/>
+    <stop offset="1" stop-color="#d97706"/>
+  </linearGradient>
+  <linearGradient id="barPink" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#fbcfe8"/>
+    <stop offset="1" stop-color="#db2777"/>
+  </linearGradient>
+  <linearGradient id="ocean" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#0e7490" stop-opacity="0.55"/>
+    <stop offset="1" stop-color="#020617" stop-opacity="0.05"/>
+  </linearGradient>
+  <filter id="glow" x="-60%" y="-60%" width="220%" height="220%">
+    <feGaussianBlur stdDeviation="4" result="b"/>
+    <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+  </filter>
+  <filter id="soft" x="-40%" y="-40%" width="180%" height="180%">
+    <feGaussianBlur stdDeviation="8"/>
+  </filter>
+  <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+    <path d="M 40 0 L 0 0 0 40" fill="none" stroke="rgba(56,189,248,0.07)" stroke-width="1"/>
+  </pattern>
+  <pattern id="dots" width="18" height="18" patternUnits="userSpaceOnUse">
+    <circle cx="2" cy="2" r="1" fill="rgba(148,163,184,0.22)"/>
+  </pattern>
+  <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+    <path d="M 0 0 L 10 5 L 0 10 z" fill="#7dd3fc"/>
+  </marker>
+  <marker id="arrPink" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+    <path d="M 0 0 L 10 5 L 0 10 z" fill="#f472b6"/>
+  </marker>
+  <marker id="arrAmber" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+    <path d="M 0 0 L 10 5 L 0 10 z" fill="#fbbf24"/>
+  </marker>
+  <marker id="arrGreen" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+    <path d="M 0 0 L 10 5 L 0 10 z" fill="#34d399"/>
+  </marker>
+</defs>
+
+<rect width="1200" height="500" fill="url(#bg)"/>
+<rect width="1200" height="500" fill="url(#grid)" opacity="0.55"/>
+<circle cx="1030" cy="80" r="220" fill="#22d3ee" opacity="0.06" filter="url(#soft)"/>
+<circle cx="150" cy="440" r="200" fill="#3b82f6" opacity="0.05" filter="url(#soft)"/>
+<line x1="0" y1="0" x2="1200" y2="0" stroke="#22d3ee" stroke-opacity="0.25" stroke-width="2"/>
+<path d="M 48 26 L 48 16 L 140 16" fill="none" stroke="#22d3ee" stroke-width="2" opacity="0.6"/>
+<path d="M 1152 474 L 1152 484 L 1060 484" fill="none" stroke="#22d3ee" stroke-width="2" opacity="0.6"/>
+<rect x="48" y="38" width="143" height="26" rx="13" fill="#22d3ee" fill-opacity="0.14" stroke="#22d3ee" stroke-opacity="0.55"/><text x="119.5" y="56" font-family="'Microsoft YaHei','PingFang SC','Noto Sans SC','Segoe UI',sans-serif" font-size="12" font-weight="700" fill="#22d3ee" text-anchor="middle" >CH4 · PyTorch</text><text x="48" y="92" font-family="'Microsoft YaHei','PingFang SC','Noto Sans SC','Segoe UI',sans-serif" font-size="24" font-weight="700" fill="#f1f5f9" text-anchor="start" >Tensor：像 NumPy 一样的多维数组</text><text x="1152" y="58" font-family="'Microsoft YaHei','PingFang SC','Noto Sans SC','Segoe UI',sans-serif" font-size="12" font-weight="600" fill="#7dd3fc" text-anchor="end" letter-spacing="2">TENSOR OPS</text><text x="1152" y="86" font-family="'Microsoft YaHei','PingFang SC','Noto Sans SC','Segoe UI',sans-serif" font-size="10" font-weight="500" fill="#94a3b8" text-anchor="end" letter-spacing="2" opacity="0.65">AI OCEANOGRAPHY · 2026</text><line x1="48" y1="104" x2="1152" y2="104" stroke="#1e293b" stroke-width="1.2" stroke-linecap="round"/><rect x="48" y="102" width="120" height="3" rx="1.5" fill="#22d3ee" opacity="0.75"/><text x="210" y="150" font-family="'Microsoft YaHei','PingFang SC','Noto Sans SC','Segoe UI',sans-serif" font-size="14" font-weight="700" fill="#22d3ee" text-anchor="middle" >Tensor · N 维数组</text><rect x="100" y="172" width="55" height="55" fill="rgba(15,23,42,0.75)" stroke="rgba(56,189,248,0.3)" stroke-width="1.2"/><text x="127.5" y="204.5" font-family="'Cascadia Code','Consolas','Menlo',monospace" font-size="12" font-weight="500" fill="#94a3b8" text-anchor="middle" >0.2</text><rect x="155" y="172" width="55" height="55" fill="rgba(15,23,42,0.75)" stroke="rgba(56,189,248,0.3)" stroke-width="1.2"/><text x="182.5" y="204.5" font-family="'Cascadia Code','Consolas','Menlo',monospace" font-size="12" font-weight="500" fill="#94a3b8" text-anchor="middle" >-0.5</text><rect x="210" y="172" width="55" height="55" fill="rgba(15,23,42,0.75)" stroke="rgba(56,189,248,0.3)" stroke-width="1.2"/><text x="237.5" y="204.5" font-family="'Cascadia Code','Consolas','Menlo',monospace" font-size="12" font-weight="500" fill="#94a3b8" text-anchor="middle" >1.1</text><rect x="265" y="172" width="55" height="55" fill="rgba(15,23,42,0.75)" stroke="rgba(56,189,248,0.3)" stroke-width="1.2"/><text x="292.5" y="204.5" font-family="'Cascadia Code','Consolas','Menlo',monospace" font-size="12" font-weight="500" fill="#94a3b8" text-anchor="middle" >0.7</text><rect x="100" y="227" width="55" height="55" fill="rgba(15,23,42,0.75)" stroke="rgba(56,189,248,0.3)" stroke-width="1.2"/><text x="127.5" y="259.5" font-family="'Cascadia Code','Consolas','Menlo',monospace" font-size="12" font-weight="500" fill="#94a3b8" text-anchor="middle" >0.9</text><rect x="155" y="227" width="55" height="55" fill="rgba(15,23,42,0.75)" stroke="rgba(56,189,248,0.3)" stroke-width="1.2"/><text x="182.5" y="259.5" font-family="'Cascadia Code','Consolas','Menlo',monospace" font-size="12" font-weight="500" fill="#94a3b8" text-anchor="middle" >0.3</text><rect x="210" y="227" width="55" height="55" fill="rgba(34,211,238,0.22)" stroke="#22d3ee" stroke-width="1.2"/><text x="237.5" y="259.5" font-family="'Cascadia Code','Consolas','Menlo',monospace" font-size="12" font-weight="500" fill="#f1f5f9" text-anchor="middle" >-0.2</text><rect x="265" y="227" width="55" height="55" fill="rgba(15,23,42,0.75)" stroke="rgba(56,189,248,0.3)" stroke-width="1.2"/><text x="292.5" y="259.5" font-family="'Cascadia Code','Consolas','Menlo',monospace" font-size="12" font-weight="500" fill="#94a3b8" text-anchor="middle" >0.4</text><rect x="100" y="282" width="55" height="55" fill="rgba(15,23,42,0.75)" stroke="rgba(56,189,248,0.3)" stroke-width="1.2"/><text x="127.5" y="314.5" font-family="'Cascadia Code','Consolas','Menlo',monospace" font-size="12" font-weight="500" fill="#94a3b8" text-anchor="middle" >-0.7</text><rect x="155" y="282" width="55" height="55" fill="rgba(15,23,42,0.75)" stroke="rgba(56,189,248,0.3)" stroke-width="1.2"/><text x="182.5" y="314.5" font-family="'Cascadia Code','Consolas','Menlo',monospace" font-size="12" font-weight="500" fill="#94a3b8" text-anchor="middle" >0.8</text><rect x="210" y="282" width="55" height="55" fill="rgba(15,23,42,0.75)" stroke="rgba(56,189,248,0.3)" stroke-width="1.2"/><text x="237.5" y="314.5" font-family="'Cascadia Code','Consolas','Menlo',monospace" font-size="12" font-weight="500" fill="#94a3b8" text-anchor="middle" >0.5</text><rect x="265" y="282" width="55" height="55" fill="rgba(15,23,42,0.75)" stroke="rgba(56,189,248,0.3)" stroke-width="1.2"/><text x="292.5" y="314.5" font-family="'Cascadia Code','Consolas','Menlo',monospace" font-size="12" font-weight="500" fill="#94a3b8" text-anchor="middle" >-0.1</text><rect x="100" y="337" width="55" height="55" fill="rgba(15,23,42,0.75)" stroke="rgba(56,189,248,0.3)" stroke-width="1.2"/><text x="127.5" y="369.5" font-family="'Cascadia Code','Consolas','Menlo',monospace" font-size="12" font-weight="500" fill="#94a3b8" text-anchor="middle" >0.1</text><rect x="155" y="337" width="55" height="55" fill="rgba(15,23,42,0.75)" stroke="rgba(56,189,248,0.3)" stroke-width="1.2"/><text x="182.5" y="369.5" font-family="'Cascadia Code','Consolas','Menlo',monospace" font-size="12" font-weight="500" fill="#94a3b8" text-anchor="middle" >0.6</text><rect x="210" y="337" width="55" height="55" fill="rgba(15,23,42,0.75)" stroke="rgba(56,189,248,0.3)" stroke-width="1.2"/><text x="237.5" y="369.5" font-family="'Cascadia Code','Consolas','Menlo',monospace" font-size="12" font-weight="500" fill="#94a3b8" text-anchor="middle" >-0.9</text><rect x="265" y="337" width="55" height="55" fill="rgba(15,23,42,0.75)" stroke="rgba(56,189,248,0.3)" stroke-width="1.2"/><text x="292.5" y="369.5" font-family="'Cascadia Code','Consolas','Menlo',monospace" font-size="12" font-weight="500" fill="#94a3b8" text-anchor="middle" >0.8</text><text x="210" y="430" font-family="'Microsoft YaHei','PingFang SC','Noto Sans SC','Segoe UI',sans-serif" font-size="12" font-weight="500" fill="#22d3ee" text-anchor="middle" >x[1, 2] → 单个元素</text><rect x="390" y="134" width="352" height="86" rx="12" fill="url(#panel)" stroke="#22d3ee" stroke-width="1.2" /><rect x="390" y="134" width="4" height="86" rx="2" fill="#22d3ee" opacity="0.85"/><text x="566.0" y="172.0" font-family="'Microsoft YaHei','PingFang SC','Noto Sans SC','Segoe UI',sans-serif" font-size="16" font-weight="600" fill="#f1f5f9" text-anchor="middle" >切片 / 索引</text><text x="566.0" y="195.0" font-family="'Microsoft YaHei','PingFang SC','Noto Sans SC','Segoe UI',sans-serif" font-size="12" font-weight="500" fill="#22d3ee" text-anchor="middle" >x[:, 1] · x[1::, 0]</text><rect x="770" y="134" width="352" height="86" rx="12" fill="url(#panel)" stroke="#60a5fa" stroke-width="1.2" /><rect x="770" y="134" width="4" height="86" rx="2" fill="#60a5fa" opacity="0.85"/><text x="946.0" y="172.0" font-family="'Microsoft YaHei','PingFang SC','Noto Sans SC','Segoe UI',sans-serif" font-size="16" font-weight="600" fill="#f1f5f9" text-anchor="middle" >变形 / 视图</text><text x="946.0" y="195.0" font-family="'Microsoft YaHei','PingFang SC','Noto Sans SC','Segoe UI',sans-serif" font-size="12" font-weight="500" fill="#60a5fa" text-anchor="middle" >x.view(16) · x.reshape()</text><rect x="390" y="246" width="352" height="86" rx="12" fill="url(#panel)" stroke="#a78bfa" stroke-width="1.2" /><rect x="390" y="246" width="4" height="86" rx="2" fill="#a78bfa" opacity="0.85"/><text x="566.0" y="284.0" font-family="'Microsoft YaHei','PingFang SC','Noto Sans SC','Segoe UI',sans-serif" font-size="16" font-weight="600" fill="#f1f5f9" text-anchor="middle" >转置 / 维度交换</text><text x="566.0" y="307.0" font-family="'Microsoft YaHei','PingFang SC','Noto Sans SC','Segoe UI',sans-serif" font-size="12" font-weight="500" fill="#a78bfa" text-anchor="middle" >x.t() · x.permute(1, 0)</text><rect x="770" y="246" width="352" height="86" rx="12" fill="url(#panel)" stroke="#34d399" stroke-width="1.2" /><rect x="770" y="246" width="4" height="86" rx="2" fill="#34d399" opacity="0.85"/><text x="946.0" y="284.0" font-family="'Microsoft YaHei','PingFang SC','Noto Sans SC','Segoe UI',sans-serif" font-size="16" font-weight="600" fill="#f1f5f9" text-anchor="middle" >统计 / 拼接</text><text x="946.0" y="307.0" font-family="'Microsoft YaHei','PingFang SC','Noto Sans SC','Segoe UI',sans-serif" font-size="12" font-weight="500" fill="#34d399" text-anchor="middle" >mean · median · torch.cat</text><rect x="390" y="372" width="732" height="82" rx="12" fill="url(#panel)" stroke="rgba(56,189,248,0.35)" stroke-width="1.2" /><text x="420" y="404" font-family="'Microsoft YaHei','PingFang SC','Noto Sans SC','Segoe UI',sans-serif" font-size="16" font-weight="700" fill="#22d3ee" text-anchor="start" >CPU</text><text x="420" y="430" font-family="'Cascadia Code','Consolas','Menlo',monospace" font-size="11" font-weight="500" fill="#94a3b8" text-anchor="start" >torch CPU Tensor</text><line x1="530" y1="412" x2="650" y2="412" stroke="#22d3ee" stroke-width="2" stroke-linecap="round" marker-end="url(#arr)"/><text x="590" y="400" font-family="'Cascadia Code','Consolas','Menlo',monospace" font-size="11" font-weight="600" fill="#22d3ee" text-anchor="middle" >.to(device)</text><text x="730" y="404" font-family="'Microsoft YaHei','PingFang SC','Noto Sans SC','Segoe UI',sans-serif" font-size="16" font-weight="700" fill="#34d399" text-anchor="start" >GPU</text><text x="730" y="430" font-family="'Cascadia Code','Consolas','Menlo',monospace" font-size="11" font-weight="500" fill="#94a3b8" text-anchor="start" >torch.cuda · CUDA Tensor</text><rect x="940" y="394" width="160" height="32" rx="16.0" fill="#fbbf24" fill-opacity="0.12" stroke="#fbbf24" stroke-opacity="0.5" stroke-width="1"/><text x="1020.0" y="414.0" font-family="'Microsoft YaHei','PingFang SC','Noto Sans SC','Segoe UI',sans-serif" font-size="12" font-weight="600" fill="#fbbf24" text-anchor="middle" >同一设备才能运算</text></svg>

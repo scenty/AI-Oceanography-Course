@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 500" width="1200" height="500">
+<defs>
+  <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0" stop-color="#020617"/>
+    <stop offset="0.55" stop-color="#061325"/>
+    <stop offset="1" stop-color="#0a0a23"/>
+  </linearGradient>
+  <linearGradient id="panel" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="rgba(15,23,42,0.88)"/>
+    <stop offset="1" stop-color="rgba(2,6,23,0.72)"/>
+  </linearGradient>
+  <linearGradient id="fadeCyan" x1="0" y1="0" x2="1" y2="0">
+    <stop offset="0" stop-color="#22d3ee" stop-opacity="0"/>
+    <stop offset="0.5" stop-color="#22d3ee" stop-opacity="0.65"/>
+    <stop offset="1" stop-color="#22d3ee" stop-opacity="0"/>
+  </linearGradient>
+  <linearGradient id="barCyan" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#67e8f9"/>
+    <stop offset="1" stop-color="#0891b2"/>
+  </linearGradient>
+  <linearGradient id="barBlue" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#93c5fd"/>
+    <stop offset="1" stop-color="#2563eb"/>
+  </linearGradient>
+  <linearGradient id="barViolet" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#c4b5fd"/>
+    <stop offset="1" stop-color="#7c3aed"/>
+  </linearGradient>
+  <linearGradient id="barAmber" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#fde68a"/>
+    <stop offset="1" stop-color="#d97706"/>
+  </linearGradient>
+  <linearGradient id="barPink" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#fbcfe8"/>
+    <stop offset="1" stop-color="#db2777"/>
+  </linearGradient>
+  <linearGradient id="ocean" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#0e7490" stop-opacity="0.55"/>
+    <stop offset="1" stop-color="#020617" stop-opacity="0.05"/>
+  </linearGradient>
+  <filter id="glow" x="-60%" y="-60%" width="220%" height="220%">
+    <feGaussianBlur stdDeviation="4" result="b"/>
+    <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+  </filter>
+  <filter id="soft" x="-40%" y="-40%" width="180%" height="180%">
+    <feGaussianBlur stdDeviation="8"/>
+  </filter>
+  <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+    <path d="M 40 0 L 0 0 0 40" fill="none" stroke="rgba(56,189,248,0.07)" stroke-width="1"/>
+  </pattern>
+  <pattern id="dots" width="18" height="18" patternUnits="userSpaceOnUse">
+    <circle cx="2" cy="2" r="1" fill="rgba(148,163,184,0.22)"/>
+  </pattern>
+  <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+    <path d="M 0 0 L 10 5 L 0 10 z" fill="#7dd3fc"/>
+  </marker>
+  <marker id="arrPink" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+    <path d="M 0 0 L 10 5 L 0 10 z" fill="#f472b6"/>
+  </marker>
+  <marker id="arrAmber" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+    <path d="M 0 0 L 10 5 L 0 10 z" fill="#fbbf24"/>
+  </marker>
+  <marker id="arrGreen" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+    <path d="M 0 0 L 10 5 L 0 10 z" fill="#34d399"/>
+  </marker>
+</defs>
+
+<rect width="1200" height="500" fill="url(#bg)"/>
+<rect width="1200" height="500" fill="url(#grid)" opacity="0.55"/>
+<circle cx="1030" cy="80" r="220" fill="#22d3ee" opacity="0.06" filter="url(#soft)"/>
+<circle cx="150" cy="440" r="200" fill="#3b82f6" opacity="0.05" filter="url(#soft)"/>
+<line x1="0" y1="0" x2="1200" y2="0" stroke="#22d3ee" stroke-opacity="0.25" stroke-width="2"/>
+<path d="M 48 26 L 48 16 L 140 16" fill="none" stroke="#22d3ee" stroke-width="2" opacity="0.6"/>
+<path d="M 1152 474 L 1152 484 L 1060 484" fill="none" stroke="#22d3ee" stroke-width="2" opacity="0.6"/>
+<rect x="48" y="38" width="143" height="26" rx="13" fill="#22d3ee" fill-opacity="0.14" stroke="#22d3ee" stroke-opacity="0.55"/><text x="119.5" y="56" font-family="'Microsoft YaHei','PingFang SC','Noto Sans SC','Segoe UI',sans-serif" font-size="12" font-weight="700" fill="#22d3ee" text-anchor="middle" >CH4 · PyTorch</text><text x="48" y="92" font-family="'Microsoft YaHei','PingFang SC','Noto Sans SC','Segoe UI',sans-serif" font-size="24" font-weight="700" fill="#f1f5f9" text-anchor="start" >nn.Module 与标准训练循环</text><text x="1152" y="58" font-family="'Microsoft YaHei','PingFang SC','Noto Sans SC','Segoe UI',sans-serif" font-size="12" font-weight="600" fill="#7dd3fc" text-anchor="end" letter-spacing="2">TRAINING LOOP</text><text x="1152" y="86" font-family="'Microsoft YaHei','PingFang SC','Noto Sans SC','Segoe UI',sans-serif" font-size="10" font-weight="500" fill="#94a3b8" text-anchor="end" letter-spacing="2" opacity="0.65">AI OCEANOGRAPHY · 2026</text><line x1="48" y1="104" x2="1152" y2="104" stroke="#1e293b" stroke-width="1.2" stroke-linecap="round"/><rect x="48" y="102" width="120" height="3" rx="1.5" fill="#22d3ee" opacity="0.75"/><circle cx="315.0" cy="174.0" r="42" fill="url(#panel)" stroke="#22d3ee" stroke-width="1.8" filter="url(#glow)"/><text x="315.0" y="178.0" font-family="'Microsoft YaHei','PingFang SC','Noto Sans SC','Segoe UI',sans-serif" font-size="11" font-weight="600" fill="#f1f5f9" text-anchor="middle" >前向传播</text><line x1="352.2147817412476" y1="201.03812160545377" x2="382.6855140950597" y2="223.17640451996718" stroke="#7dd3fc" stroke-width="1.8" stroke-linecap="round" marker-end="url(#arr)"/><circle cx="421.5183298250572" cy="251.3900966300059" r="42" fill="url(#panel)" stroke="#fbbf24" stroke-width="1.8" filter="url(#glow)"/><text x="421.5183298250572" y="255.3900966300059" font-family="'Microsoft YaHei','PingFang SC','Noto Sans SC','Segoe UI',sans-serif" font-size="10" font-weight="600" fill="#f1f5f9" text-anchor="middle" >计算</text><text x="421.5183298250572" y="269.3900966300059" font-family="'Microsoft YaHei','PingFang SC','Noto Sans SC','Segoe UI',sans-serif" font-size="9" font-weight="600" fill="#fbbf24" text-anchor="middle" >Loss</text><line x1="407.30354808380963" y1="295.13869637958294" x2="395.66476398675445" y2="330.95919058782675" stroke="#7dd3fc" stroke-width="1.8" stroke-linecap="round" marker-end="url(#arr)"/><circle cx="380.83194825675696" cy="376.60990336999413" r="42" fill="url(#panel)" stroke="#94a3b8" stroke-width="1.8" filter="url(#glow)"/><text x="380.83194825675696" y="380.60990336999413" font-family="'Microsoft YaHei','PingFang SC','Noto Sans SC','Segoe UI',sans-serif" font-size="11" font-weight="600" fill="#f1f5f9" text-anchor="middle" >zero_grad</text><line x1="334.83194825675696" y1="376.60990336999413" x2="297.16805174324304" y2="376.60990336999413" stroke="#7dd3fc" stroke-width="1.8" stroke-linecap="round" marker-end="url(#arr)"/><circle cx="249.16805174324304" cy="376.60990336999413" r="42" fill="url(#panel)" stroke="#f472b6" stroke-width="1.8" filter="url(#glow)"/><text x="249.16805174324304" y="380.60990336999413" font-family="'Microsoft YaHei','PingFang SC','Noto Sans SC','Segoe UI',sans-serif" font-size="11" font-weight="600" fill="#f1f5f9" text-anchor="middle" >backward</text><line x1="234.95327000199543" y1="332.86130362041706" x2="223.31448590494028" y2="297.04080941217325" stroke="#7dd3fc" stroke-width="1.8" stroke-linecap="round" marker-end="url(#arr)"/><circle cx="208.4816701749428" cy="251.3900966300059" r="42" fill="url(#panel)" stroke="#34d399" stroke-width="1.8" filter="url(#glow)"/><text x="208.4816701749428" y="255.3900966300059" font-family="'Microsoft YaHei','PingFang SC','Noto Sans SC','Segoe UI',sans-serif" font-size="11" font-weight="600" fill="#f1f5f9" text-anchor="middle" >optimizer.step</text><line x1="245.69645191619037" y1="224.35197502455213" x2="276.1671842700025" y2="202.21369211003872" stroke="#7dd3fc" stroke-width="1.8" stroke-linecap="round" marker-end="url(#arr)"/><circle cx="315" cy="286" r="54" fill="rgba(2,6,23,0.85)" stroke="#22d3ee" stroke-opacity="0.4"/><text x="315" y="284" font-family="'Microsoft YaHei','PingFang SC','Noto Sans SC','Segoe UI',sans-serif" font-size="12" font-weight="700" fill="#22d3ee" text-anchor="middle" >nn.Module</text><text x="315" y="302" font-family="'Microsoft YaHei','PingFang SC','Noto Sans SC','Segoe UI',sans-serif" font-size="11" font-weight="500" fill="#94a3b8" text-anchor="middle" >训练循环</text><rect x="590" y="126" width="562" height="326" rx="12" fill="url(#panel)" stroke="rgba(56,189,248,0.35)" stroke-width="1.2" /><text x="614" y="154" font-family="'Microsoft YaHei','PingFang SC','Noto Sans SC','Segoe UI',sans-serif" font-size="13" font-weight="700" fill="#22d3ee" text-anchor="start" >PyTorch 训练循环（标准写法）</text><text x="614" y="192" font-family="'Cascadia Code','Consolas','Menlo',monospace" font-size="12" font-weight="500" fill="#e2e8f0" text-anchor="start" >model = Net().to(device)</text><text x="614" y="217" font-family="'Cascadia Code','Consolas','Menlo',monospace" font-size="12" font-weight="500" fill="#e2e8f0" text-anchor="start" >criterion = nn.MSELoss()</text><text x="614" y="242" font-family="'Cascadia Code','Consolas','Menlo',monospace" font-size="12" font-weight="500" fill="#e2e8f0" text-anchor="start" >optimizer = optim.Adam(model.parameters(), lr=1e-3)</text><text x="614" y="267" font-family="'Cascadia Code','Consolas','Menlo',monospace" font-size="12" font-weight="500" fill="" text-anchor="start" ></text><text x="614" y="292" font-family="'Cascadia Code','Consolas','Menlo',monospace" font-size="12" font-weight="500" fill="#7dd3fc" text-anchor="start" >for xb, yb in loader:</text><text x="614" y="317" font-family="'Cascadia Code','Consolas','Menlo',monospace" font-size="12" font-weight="500" fill="#94a3b8" text-anchor="start" >    optimizer.zero_grad()        # 清空梯度</text><text x="614" y="342" font-family="'Cascadia Code','Consolas','Menlo',monospace" font-size="12" font-weight="500" fill="#94a3b8" text-anchor="start" >    pred = model(xb)             # 前向传播</text><text x="614" y="367" font-family="'Cascadia Code','Consolas','Menlo',monospace" font-size="12" font-weight="500" fill="#fbbf24" text-anchor="start" >    loss = criterion(pred, yb)   # 计算代价</text><text x="614" y="392" font-family="'Cascadia Code','Consolas','Menlo',monospace" font-size="12" font-weight="500" fill="#f472b6" text-anchor="start" >    loss.backward()              # 自动求梯度</text><text x="614" y="417" font-family="'Cascadia Code','Consolas','Menlo',monospace" font-size="12" font-weight="500" fill="#34d399" text-anchor="start" >    optimizer.step()             # 更新参数</text></svg>

@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 500" width="1200" height="500">
+<defs>
+  <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0" stop-color="#020617"/>
+    <stop offset="0.55" stop-color="#061325"/>
+    <stop offset="1" stop-color="#0a0a23"/>
+  </linearGradient>
+  <linearGradient id="panel" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="rgba(15,23,42,0.88)"/>
+    <stop offset="1" stop-color="rgba(2,6,23,0.72)"/>
+  </linearGradient>
+  <linearGradient id="fadeCyan" x1="0" y1="0" x2="1" y2="0">
+    <stop offset="0" stop-color="#22d3ee" stop-opacity="0"/>
+    <stop offset="0.5" stop-color="#22d3ee" stop-opacity="0.65"/>
+    <stop offset="1" stop-color="#22d3ee" stop-opacity="0"/>
+  </linearGradient>
+  <linearGradient id="barCyan" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#67e8f9"/>
+    <stop offset="1" stop-color="#0891b2"/>
+  </linearGradient>
+  <linearGradient id="barBlue" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#93c5fd"/>
+    <stop offset="1" stop-color="#2563eb"/>
+  </linearGradient>
+  <linearGradient id="barViolet" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#c4b5fd"/>
+    <stop offset="1" stop-color="#7c3aed"/>
+  </linearGradient>
+  <linearGradient id="barAmber" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#fde68a"/>
+    <stop offset="1" stop-color="#d97706"/>
+  </linearGradient>
+  <linearGradient id="barPink" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#fbcfe8"/>
+    <stop offset="1" stop-color="#db2777"/>
+  </linearGradient>
+  <linearGradient id="ocean" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#0e7490" stop-opacity="0.55"/>
+    <stop offset="1" stop-color="#020617" stop-opacity="0.05"/>
+  </linearGradient>
+  <filter id="glow" x="-60%" y="-60%" width="220%" height="220%">
+    <feGaussianBlur stdDeviation="4" result="b"/>
+    <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+  </filter>
+  <filter id="soft" x="-40%" y="-40%" width="180%" height="180%">
+    <feGaussianBlur stdDeviation="8"/>
+  </filter>
+  <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+    <path d="M 40 0 L 0 0 0 40" fill="none" stroke="rgba(56,189,248,0.07)" stroke-width="1"/>
+  </pattern>
+  <pattern id="dots" width="18" height="18" patternUnits="userSpaceOnUse">
+    <circle cx="2" cy="2" r="1" fill="rgba(148,163,184,0.22)"/>
+  </pattern>
+  <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+    <path d="M 0 0 L 10 5 L 0 10 z" fill="#7dd3fc"/>
+  </marker>
+  <marker id="arrPink" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+    <path d="M 0 0 L 10 5 L 0 10 z" fill="#f472b6"/>
+  </marker>
+  <marker id="arrAmber" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+    <path d="M 0 0 L 10 5 L 0 10 z" fill="#fbbf24"/>
+  </marker>
+  <marker id="arrGreen" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+    <path d="M 0 0 L 10 5 L 0 10 z" fill="#34d399"/>
+  </marker>
+</defs>
+
+<rect width="1200" height="500" fill="url(#bg)"/>
+<rect width="1200" height="500" fill="url(#grid)" opacity="0.55"/>
+<circle cx="1030" cy="80" r="220" fill="#fbbf24" opacity="0.06" filter="url(#soft)"/>
+<circle cx="150" cy="440" r="200" fill="#3b82f6" opacity="0.05" filter="url(#soft)"/>
+<line x1="0" y1="0" x2="1200" y2="0" stroke="#fbbf24" stroke-opacity="0.25" stroke-width="2"/>
+<path d="M 48 26 L 48 16 L 140 16" fill="none" stroke="#fbbf24" stroke-width="2" opacity="0.6"/>
+<path d="M 1152 474 L 1152 484 L 1060 484" fill="none" stroke="#fbbf24" stroke-width="2" opacity="0.6"/>
+<rect x="48" y="38" width="143" height="26" rx="13" fill="#fbbf24" fill-opacity="0.14" stroke="#fbbf24" stroke-opacity="0.55"/><text x="119.5" y="56" font-family="'Microsoft YaHei','PingFang SC','Noto Sans SC','Segoe UI',sans-serif" font-size="12" font-weight="700" fill="#fbbf24" text-anchor="middle" >CH10 · 智能天气预报</text><text x="48" y="92" font-family="'Microsoft YaHei','PingFang SC','Noto Sans SC','Segoe UI',sans-serif" font-size="24" font-weight="700" fill="#f1f5f9" text-anchor="start" >次季节至季节预测：ClimFurn-S2S</text><text x="1152" y="58" font-family="'Microsoft YaHei','PingFang SC','Noto Sans SC','Segoe UI',sans-serif" font-size="12" font-weight="600" fill="#7dd3fc" text-anchor="end" letter-spacing="2">SUBSEASONAL TO SEASONAL</text><text x="1152" y="86" font-family="'Microsoft YaHei','PingFang SC','Noto Sans SC','Segoe UI',sans-serif" font-size="10" font-weight="500" fill="#94a3b8" text-anchor="end" letter-spacing="2" opacity="0.65">AI OCEANOGRAPHY · 2026</text><line x1="48" y1="104" x2="1152" y2="104" stroke="#1e293b" stroke-width="1.2" stroke-linecap="round"/><rect x="48" y="102" width="120" height="3" rx="1.5" fill="#fbbf24" opacity="0.75"/><rect x="48" y="128" width="520" height="316" rx="12" fill="url(#panel)" stroke="rgba(56,189,248,0.35)" stroke-width="1.2" /><text x="70" y="154" font-family="'Microsoft YaHei','PingFang SC','Noto Sans SC','Segoe UI',sans-serif" font-size="12" font-weight="700" fill="#f472b6" text-anchor="start" >次季节至季节（S2S）预测的两大挑战</text><rect x="76" y="176" width="222" height="118" rx="10" fill="rgba(244,114,182,0.08)" stroke="#f472b6" stroke-opacity="0.35"/><text x="187" y="198" font-family="'Microsoft YaHei','PingFang SC','Noto Sans SC','Segoe UI',sans-serif" font-size="12" font-weight="700" fill="#f472b6" text-anchor="middle" >① 平滑性</text><path d="M 92 252 C 122 216 142 274 172 240 C 202 210 232 262 284 236" fill="5 4" stroke="#fbbf24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" /><path d="M 92 256 C 132 242 192 250 284 248" fill="none" stroke="#22d3ee" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" /><text x="187" y="282" font-family="'Microsoft YaHei','PingFang SC','Noto Sans SC','Segoe UI',sans-serif" font-size="9" font-weight="500" fill="#94a3b8" text-anchor="middle" >预报越久，细节越模糊</text><rect x="318" y="176" width="222" height="118" rx="10" fill="rgba(251,191,36,0.08)" stroke="#fbbf24" stroke-opacity="0.35"/><text x="429" y="198" font-family="'Microsoft YaHei','PingFang SC','Noto Sans SC','Segoe UI',sans-serif" font-size="12" font-weight="700" fill="#fbbf24" text-anchor="middle" >② 误差累积</text><path d="M 334 258 C 366 252 390 250 524 238" fill="none" stroke="#22d3ee" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" /><path d="M 334 258 C 390 270 450 276 524 288" fill="5 4" stroke="#f472b6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" /><text x="429" y="282" font-family="'Microsoft YaHei','PingFang SC','Noto Sans SC','Segoe UI',sans-serif" font-size="9" font-weight="500" fill="#94a3b8" text-anchor="middle" >长期偏离真实气候态</text><rect x="76" y="324" width="464" height="34" rx="17.0" fill="#34d399" fill-opacity="0.12" stroke="#34d399" stroke-opacity="0.5" stroke-width="1"/><text x="308.0" y="345.0" font-family="'Microsoft YaHei','PingFang SC','Noto Sans SC','Segoe UI',sans-serif" font-size="12" font-weight="600" fill="#34d399" text-anchor="middle" >ClimFurn-S2S：气候平均态融合 + UD-ViT</text><text x="76" y="386" font-family="'Microsoft YaHei','PingFang SC','Noto Sans SC','Segoe UI',sans-serif" font-size="10" font-weight="500" fill="#94a3b8" text-anchor="start" >· 扩散块拟合偏微分方程/输运方程，缓解平滑</text><text x="76" y="408" font-family="'Microsoft YaHei','PingFang SC','Noto Sans SC','Segoe UI',sans-serif" font-size="10" font-weight="500" fill="#94a3b8" text-anchor="start" >· 气候态嵌入输入，抑制误差累积</text><rect x="590" y="128" width="562" height="316" rx="12" fill="url(#panel)" stroke="rgba(56,189,248,0.35)" stroke-width="1.2" /><text x="612" y="154" font-family="'Microsoft YaHei','PingFang SC','Noto Sans SC','Segoe UI',sans-serif" font-size="13" font-weight="700" fill="#34d399" text-anchor="start" >ClimFurn-S2S 模型设计</text><rect x="612" y="176" width="160" height="70" rx="12" fill="url(#panel)" stroke="#22d3ee" stroke-width="1.2" /><rect x="612" y="176" width="4" height="70" rx="2" fill="#22d3ee" opacity="0.85"/><text x="692.0" y="206.0" font-family="'Microsoft YaHei','PingFang SC','Noto Sans SC','Segoe UI',sans-serif" font-size="12" font-weight="600" fill="#f1f5f9" text-anchor="middle" >气候态融合</text><text x="692.0" y="229.0" font-family="'Microsoft YaHei','PingFang SC','Noto Sans SC','Segoe UI',sans-serif" font-size="10" font-weight="500" fill="#22d3ee" text-anchor="middle" >Climatology</text><rect x="800" y="176" width="160" height="70" rx="12" fill="url(#panel)" stroke="#a78bfa" stroke-width="1.2" /><rect x="800" y="176" width="4" height="70" rx="2" fill="#a78bfa" opacity="0.85"/><text x="880.0" y="206.0" font-family="'Microsoft YaHei','PingFang SC','Noto Sans SC','Segoe UI',sans-serif" font-size="12" font-weight="600" fill="#f1f5f9" text-anchor="middle" >UD-ViT</text><text x="880.0" y="229.0" font-family="'Microsoft YaHei','PingFang SC','Noto Sans SC','Segoe UI',sans-serif" font-size="10" font-weight="500" fill="#a78bfa" text-anchor="middle" >动态推理主干</text><rect x="988" y="176" width="142" height="70" rx="12" fill="url(#panel)" stroke="#fbbf24" stroke-width="1.2" /><rect x="988" y="176" width="4" height="70" rx="2" fill="#fbbf24" opacity="0.85"/><text x="1059.0" y="206.0" font-family="'Microsoft YaHei','PingFang SC','Noto Sans SC','Segoe UI',sans-serif" font-size="12" font-weight="600" fill="#f1f5f9" text-anchor="middle" >扩散块</text><text x="1059.0" y="229.0" font-family="'Microsoft YaHei','PingFang SC','Noto Sans SC','Segoe UI',sans-serif" font-size="10" font-weight="500" fill="#fbbf24" text-anchor="middle" >TE / SDE</text><line x1="774" y1="211" x2="796" y2="211" stroke="#7dd3fc" stroke-width="2" stroke-linecap="round" marker-end="url(#arr)"/><line x1="962" y1="211" x2="984" y2="211" stroke="#7dd3fc" stroke-width="2" stroke-linecap="round" marker-end="url(#arr)"/><rect x="612" y="282" width="250" height="64" rx="12" fill="url(#panel)" stroke="#34d399" stroke-width="1.2" /><rect x="612" y="282" width="4" height="64" rx="2" fill="#34d399" opacity="0.85"/><text x="737.0" y="309.0" font-family="'Microsoft YaHei','PingFang SC','Noto Sans SC','Segoe UI',sans-serif" font-size="12" font-weight="600" fill="#f1f5f9" text-anchor="middle" >输出 T2m · T850 · Wind10</text><text x="737.0" y="332.0" font-family="'Microsoft YaHei','PingFang SC','Noto Sans SC','Segoe UI',sans-serif" font-size="10" font-weight="500" fill="#34d399" text-anchor="middle" >捕捉更多细节</text><rect x="890" y="282" width="240" height="64" rx="12" fill="url(#panel)" stroke="#22d3ee" stroke-width="1.2" /><rect x="890" y="282" width="4" height="64" rx="2" fill="#22d3ee" opacity="0.85"/><text x="1010.0" y="309.0" font-family="'Microsoft YaHei','PingFang SC','Noto Sans SC','Segoe UI',sans-serif" font-size="12" font-weight="600" fill="#f1f5f9" text-anchor="middle" >优于 ECMWF-S2S</text><text x="1010.0" y="332.0" font-family="'Microsoft YaHei','PingFang SC','Noto Sans SC','Segoe UI',sans-serif" font-size="10" font-weight="500" fill="#22d3ee" text-anchor="middle" >RMSE 平均低 21%</text><text x="612" y="390" font-family="'Microsoft YaHei','PingFang SC','Noto Sans SC','Segoe UI',sans-serif" font-size="10" font-weight="500" fill="#94a3b8" text-anchor="start" >· 比 ClimaX RMSE 低约 10%</text><text x="612" y="412" font-family="'Microsoft YaHei','PingFang SC','Noto Sans SC','Segoe UI',sans-serif" font-size="10" font-weight="500" fill="#94a3b8" text-anchor="start" >· 预报时效越长，优势越明显</text></svg>
