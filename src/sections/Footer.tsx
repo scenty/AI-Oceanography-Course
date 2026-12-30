@@ -107,12 +107,12 @@ export function Footer({ likes }: { likes?: number }) {
           </p>
           <div className="flex items-center gap-4">
             <a
-              href="https://www.sysu.edu.cn"
+              href="https://scenty.github.io/personal/#/"
               target="_blank"
               rel="noopener noreferrer"
               className="text-slate-500 hover:text-white transition-colors text-sm flex items-center gap-1"
             >
-              中山大学
+              个人网站
               <ExternalLink className="w-3 h-3" />
             </a>
             <span className="text-slate-700">·</span>
