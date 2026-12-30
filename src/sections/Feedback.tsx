@@ -5,7 +5,6 @@ import { getImagePath } from '@/lib/utils';
 import {
   AlertTriangle,
   ShieldCheck,
-  Gift,
   MessageSquareText,
   X,
   QrCode,
@@ -16,7 +15,7 @@ const features = [
   {
     icon: ShieldCheck,
     title: '完全匿名',
-    description: '不收集姓名、学号与联系方式，放心说出真实想法。',
+    description: '不收集任何信息，放心说出真实想法。',
     color: 'text-cyan-400',
     bg: 'bg-cyan-500/10',
   },
@@ -26,13 +25,6 @@ const features = [
     description: '课程节奏、作业难度、讲解方式……吐槽与建议都欢迎。',
     color: 'text-blue-400',
     bg: 'bg-blue-500/10',
-  },
-  {
-    icon: Gift,
-    title: '隐藏奖励',
-    description: '课后抽取一名同学送出神秘奖励，感谢你的认真反馈。',
-    color: 'text-amber-400',
-    bg: 'bg-amber-500/10',
   },
 ];
 
@@ -65,21 +57,9 @@ export function Feedback() {
         {/* Header */}
         <div className="mb-14 text-center">
           <ScrollReveal>
-            <span className="inline-flex items-center gap-2 rounded-full border border-cyan-400/20 bg-cyan-400/10 px-3 py-1 text-sm font-medium text-cyan-400">
-              <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-cyan-400" />
-              匿名通道 · ANONYMOUS FEEDBACK
-            </span>
-          </ScrollReveal>
-          <ScrollReveal delay={0.1}>
-            <h2 className="mt-4 mb-4 font-serif text-3xl font-bold text-white sm:text-4xl">
-              把真实想法，敲进<span className="text-gradient"> 问号砖块</span>
+            <h2 className="font-serif text-3xl font-bold text-white sm:text-4xl">
+              扫描二维码反馈<span className="text-gradient"> 您的想法</span>
             </h2>
-          </ScrollReveal>
-          <ScrollReveal delay={0.2}>
-            <p className="mx-auto max-w-2xl leading-relaxed text-slate-400">
-              每一块问号砖块里，都藏着一枚让课程升级的隐藏金币。
-              扫描二维码或点击砖块，匿名留下你对本课程的建议与反馈。
-            </p>
           </ScrollReveal>
         </div>
 
@@ -95,10 +75,10 @@ export function Feedback() {
                   </div>
                   <div>
                     <h3 className="mb-1 text-lg font-bold text-red-300">
-                      必须包含负面评价或建议！
+                      批判性建议或负面评价更受欢迎！
                     </h3>
                     <p className="text-sm leading-relaxed text-slate-400">
-                      真实比客套更有价值——课程哪里可以更好？直接说，我们会认真阅读每一条反馈。
+                      真实比客套更有价值——课程哪里可以更好？直接说，我会认真阅读每一条反馈。
                     </p>
                   </div>
                 </div>
@@ -217,15 +197,6 @@ export function Feedback() {
                     匿名
                   </span>
                 </button>
-
-                <p className="mt-4 text-center text-sm font-bold text-red-600">
-                  必须包含负面评价或建议！
-                </p>
-                <p className="mt-1.5 text-center text-xs leading-relaxed text-slate-500">
-                  微信扫一扫 · 匿名填写 · 无需登录
-                  <br />
-                  课后抽取一名同学获神秘奖励
-                </p>
               </div>
             </div>
           </ScrollReveal>
@@ -280,14 +251,11 @@ export function Feedback() {
 
               <div className="mt-5 rounded-xl border border-red-500/30 bg-red-500/10 px-4 py-3 text-center">
                 <p className="text-sm font-bold text-red-300">
-                  必须包含负面评价或建议！
-                </p>
-                <p className="mt-1 text-xs text-slate-400">
-                  课后抽取一名同学获神秘奖励
+                  批判性建议或负面评价更受欢迎！
                 </p>
               </div>
               <p className="mt-4 text-center text-xs text-slate-500">
-                使用微信或浏览器扫码即可匿名填写 · 不收集任何身份信息
+                使用微信或浏览器扫码即可匿名填写 · 不收集任何信息
               </p>
             </motion.div>
           </motion.div>
