@@ -32,15 +32,9 @@ export function CourseContent() {
           </ScrollReveal>
           
           <ScrollReveal delay={0.1}>
-            <h2 className="font-serif text-3xl sm:text-4xl font-bold text-white mb-4">
+            <h2 className="font-serif text-3xl sm:text-4xl font-bold text-white">
               系统学习人工智能海洋学
             </h2>
-          </ScrollReveal>
-          
-          <ScrollReveal delay={0.2}>
-            <p className="text-slate-400 max-w-2xl mx-auto">
-              依据 2026 年课程课件整理：关键知识点 + 未来感图示，系统梳理人工智能与海洋科学的交叉内容
-            </p>
           </ScrollReveal>
         </div>
 
